@@ -1,0 +1,6 @@
+# Local, personal skill config (paths, names, brand). Never commit.
+config.local.yml
+**/config.local.yml
+.DS_Store
+# Built zips (sh scripts/build-zips.sh). Share them, do not commit them.
+dist-zips/
