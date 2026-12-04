@@ -1,0 +1,8 @@
+# Copy to config.local.yml (git-ignored) and edit. All keys optional.
+# brand_name: Example Studio
+# creator_name: Alex
+# partner_name: Sam
+# link_placeholder: "[LINK]"
+# hashtags: ["#buildinpublic", "#indiedev"]
+# voice: warm, clear, a little playful
+# output_dir: promo
