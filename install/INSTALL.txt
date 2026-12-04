@@ -1,0 +1,45 @@
+Open Skills - how to install
+============================
+
+These are skills for Claude Code. Installing copies the skill folder(s) from
+this pack into your skills folder. No admin rights, no network.
+
+Mac
+---
+1. Unzip the pack (double-click the zip).
+2. Open the unzipped folder and double-click Install.command.
+3. Answer the two questions, or press Return to accept the defaults.
+
+If macOS Gatekeeper blocks it ("cannot be opened", "unidentified developer"):
+right-click Install.command, choose Open, then Open again.
+On newer macOS, if there is no Open button: System Settings > Privacy &
+Security, scroll down and click Open Anyway. Or use the terminal line below,
+which Gatekeeper does not block.
+
+Mac or Linux, from a terminal
+-----------------------------
+In the unzipped folder:
+
+    sh install.sh          asks what to install and where
+    sh install.sh --yes    installs everything into ~/.claude/skills, no questions
+
+Windows
+-------
+Unzip, then right-click install.ps1 and choose Run with PowerShell.
+Or, in PowerShell, in the unzipped folder:
+
+    powershell -ExecutionPolicy Bypass -File install.ps1
+
+What the installer does
+-----------------------
+- Copies the skill(s) into ~/.claude/skills (Claude Code), ~/.cursor/skills
+  (Cursor), both, or a folder you choose.
+- If a skill with the same name is already there, it is first moved to
+  <skills folder>-backups/<name>.bak-<date-time>. Nothing is deleted, and a
+  config.local.yml you had is carried over.
+- Safe to run again.
+
+Afterwards, start a new Claude Code session and type / followed by the skill
+name, for example /token-saver.
+
+Made by Neech Media. MIT licence (see LICENSE).

@@ -1,0 +1,98 @@
+# Open Skills installer for Windows PowerShell. No admin rights, no network.
+# Usage: powershell -ExecutionPolicy Bypass -File install.ps1 [-Yes] [-Dest FOLDER] [skill-name ...]
+#   -Yes (or NONINTERACTIVE=1)  install every skill here into ~\.claude\skills, no questions
+#   -Dest FOLDER                install into FOLDER instead
+# A skill that is already installed is moved to <skills folder>-backups\ first, never deleted.
+param(
+  [switch]$Yes,
+  [string]$Dest,
+  [Parameter(ValueFromRemainingArguments = $true)][string[]]$Skills
+)
+$ErrorActionPreference = 'Stop'
+if ($env:NONINTERACTIVE -eq '1') { $Yes = $true }
+# Keep the window open so the message can be read after a right-click > Run with PowerShell.
+function Pause-IfAsked { if (-not $Yes) { Read-Host 'Press Enter to close' | Out-Null } }
+trap { Write-Host "Install failed: $_"; Pause-IfAsked; exit 1 }
+
+# Skill folders sit next to this file (single-skill zip), under skills\ (all-in-one zip),
+# or under ..\skills (a copy of the repo).
+$src = $null
+foreach ($r in @($PSScriptRoot, (Join-Path $PSScriptRoot 'skills'), (Join-Path $PSScriptRoot '..\skills'))) {
+  if (Test-Path (Join-Path $r '*\SKILL.md')) { $src = $r; break }
+}
+if (-not $src) { throw 'No skill folders (with a SKILL.md) found next to this installer.' }
+$all = @(Get-ChildItem -Path $src -Directory |
+  Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') } |
+  ForEach-Object { $_.Name })
+
+if (-not $Yes -and -not $Skills -and $all.Count -gt 1) {
+  Write-Host 'Skills in this pack:'
+  for ($i = 0; $i -lt $all.Count; $i++) { Write-Host ('  {0}) {1}' -f ($i + 1), $all[$i]) }
+  $ans = Read-Host 'Install which? Numbers or names, separated by spaces [all]'
+  $Skills = @($ans -split '\s+' | Where-Object { $_ -and $_ -ne 'all' } | ForEach-Object {
+      if ($_ -match '^\d+$') {
+        if ([int]$_ -lt 1 -or [int]$_ -gt $all.Count) { throw "There is no skill number $_." }
+        $all[[int]$_ - 1]
+      } else { $_ }
+    })
+}
+if (-not $Skills) { $Skills = $all }
+foreach ($s in $Skills) {
+  if ($all -notcontains $s) { throw "No such skill in this pack: $s" }
+}
+
+$claude = Join-Path $HOME '.claude\skills'
+$cursor = Join-Path $HOME '.cursor\skills'
+if ($Dest) { $dests = @($Dest) }
+elseif ($Yes) { $dests = @($claude) }
+else {
+  Write-Host 'Install where?'
+  Write-Host "  1) $claude  (Claude Code, default)"
+  Write-Host "  2) $cursor  (Cursor)"
+  Write-Host '  3) both'
+  Write-Host '  4) another folder'
+  switch (Read-Host 'Choice [1]') {
+    '2' { $dests = @($cursor) }
+    '3' { $dests = @($claude, $cursor) }
+    '4' {
+      $p = Read-Host 'Folder path'
+      if (-not $p) { throw 'No folder given. Nothing installed.' }
+      $dests = @($p)
+    }
+    default { $dests = @($claude) }
+  }
+}
+
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+foreach ($d in $dests) {
+  $d = $d.TrimEnd('\', '/')
+  New-Item -ItemType Directory -Force -Path $d | Out-Null
+  Write-Host "Installing into $d"
+  foreach ($s in $Skills) {
+    $target = Join-Path $d $s
+    $bak = $null
+    if (Test-Path -LiteralPath $target) {
+      # Backups live beside the skills folder, so Claude never loads them as duplicate skills.
+      $bakDir = "$d-backups"
+      New-Item -ItemType Directory -Force -Path $bakDir | Out-Null
+      $bak = Join-Path $bakDir "$s.bak-$stamp"
+      $n = 1
+      while (Test-Path -LiteralPath $bak) { $n++; $bak = Join-Path $bakDir "$s.bak-$stamp-$n" }
+      Move-Item -LiteralPath $target -Destination $bak
+      Write-Host "  backed up existing $s -> $bak"
+    }
+    Copy-Item -LiteralPath (Join-Path $src $s) -Destination $target -Recurse
+    # Carry over the user's personal config, if they had one.
+    if ($bak) {
+      $cfg = Join-Path $bak 'config.local.yml'
+      if ((Test-Path -LiteralPath $cfg) -and -not (Test-Path -LiteralPath (Join-Path $target 'config.local.yml'))) {
+        Copy-Item -LiteralPath $cfg -Destination $target
+        Write-Host "  kept your $s\config.local.yml"
+      }
+    }
+    Write-Host "  installed $s"
+  }
+}
+
+Write-Host 'Done. Start a new Claude Code session, then type / and the skill name to use it.'
+Pause-IfAsked
