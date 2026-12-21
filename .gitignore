@@ -1,6 +1,19 @@
 # Local, personal skill config (paths, names, brand). Never commit.
 config.local.yml
 **/config.local.yml
+**/open-skills.local.yml
 .DS_Store
 # Built zips (sh scripts/build-zips.sh). Share them, do not commit them.
 dist-zips/
+# Explainer build intermediates (see video-src/README.md)
+video-src/out/
+video-src/sting/frames4k/
+video-src/src/render
+video-src/src/render2
+video-src/src/_wip/
+video-src/tools/vtool
+release-assets/
+# Local evidence dumps (large, machine-specific). Never commit.
+evidence/
+# Local untrimmed narration backups
+video-src/narration/**/*.untrimmed.mp3

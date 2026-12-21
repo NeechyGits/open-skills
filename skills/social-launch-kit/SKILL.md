@@ -15,6 +15,8 @@ Read `config.local.yml` next to this file if it exists (copy
 Missing keys: use placeholders like `[BRAND]`, `[LINK]`.
 
 ## Sources (read only)
+- If `handoff.md` exists in the social folder (from `before-after-shots`),
+  start from it: lead with its best pair and round summary.
 - README (what it is, who it is for), the round's READY highlights, and
   captions in `evidence/social/`. Do not read code or logs.
 - Claim only what the sources show. No made-up numbers, users or quotes.
@@ -43,3 +45,13 @@ Missing keys: use placeholders like `[BRAND]`, `[LINK]`.
 One markdown file (default `promo/<name>-launch.md`) with a heading per
 variant, a "Shots to use" list pointing at evidence pairs, and a top line
 `DRAFT - not posted`.
+
+## Autonomy (optional)
+Read `autonomy.social-launch-kit` (else `autonomy.default`) from `open-skills.local.yml` in
+your skills folder; an `autonomy:` key in this folder's `config.local.yml` wins.
+Missing means `ask`.
+- `ask`: do the task, and ask before anything extra.
+- `suggest`: do the task, and list small extra fixes in the summary without making them.
+- `act`: write the draft file without asking first. It still never posts.
+- At every level: never push, delete, send, spend, publish or skip an approval on
+  your own. Those always ask.

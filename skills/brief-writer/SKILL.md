@@ -38,3 +38,20 @@ Never copy secrets, tokens or personal details into a brief.
   rather than guessing.
 - Ask only when a missing fact blocks a safe brief.
 - Output the brief in one fenced block, ready to paste.
+
+## Hand-off
+- Title the brief `Round <n> of <max>` (`max_rounds` in `open-skills.local.yml`,
+  default 2).
+- The close-out line says: when READY is written, `run-reviewer` reviews it.
+- A follow-up brief from `run-reviewer` uses this same format, with the next
+  round number and only the redo items.
+
+## Autonomy (optional)
+Read `autonomy.brief-writer` (else `autonomy.default`) from `open-skills.local.yml` in
+your skills folder; an `autonomy:` key in this folder's `config.local.yml` wins.
+Missing means `ask`.
+- `ask`: do the task, and ask before anything extra.
+- `suggest`: do the task, and list small extra fixes in the summary without making them.
+- `act`: fill missing standard lines (tests, git, close-out, round number) yourself and say which.
+- At every level: never push, delete, send, spend, publish or skip an approval on
+  your own. Those always ask.

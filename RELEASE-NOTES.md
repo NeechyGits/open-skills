@@ -1,6 +1,6 @@
-# Open Skills v1.0.0
+# Open Skills v1.2.0
 
-Nine [Claude Code](https://claude.com/claude-code) skills for lean, careful
+Thirteen [Claude Code](https://claude.com/claude-code) skills for lean, careful
 coding sessions. Each skill is a small folder of plain-text instructions. Free
 to use under the MIT licence.
 
@@ -15,11 +15,25 @@ to use under the MIT licence.
 - `before-after-shots`: matching before/after screenshots of a UI change, with captions.
 - `social-launch-kit`: draft launch posts from a round's evidence and README. Drafts only; it never posts.
 - `keyboard-in-use-sign`: shows an on-screen KEYBOARD IN USE sign, with a short what and why, before real keyboard or mouse automation, and takes it down after.
+- `token-lean-overseer`: for the session that directs long runs or background work; targeted reads, compact briefs, one message per milestone, no duplicate polling.
+- `fine-print` (new, renamed from `ultimate-lawyer`): a risk review, starting with an infringement and look-alike scan. Not legal advice.
+- `business-advanced` (new): plain-English small-business basics, then companies, cash flow, pricing, grants and hiring. Not financial or tax advice.
+- `build-naming` (added to this pack): keeps the current build under a clean name, files older standalone copies with date and version, and records a local registry so agents open the right copy. Never deletes. Scans must recurse into company or group subfolders of the apps folder, not only the top level.
+
+## New in v1.2
+
+- **Autonomy dial**: `ask`, `suggest` or `act` per skill, in a shared `open-skills.local.yml`. No skill ever pushes, deletes, sends, spends or publishes on its own.
+- **Hand-offs**: on a REDO, `run-reviewer` writes the follow-up brief, capped at 2 rounds.
+- **Self-improving lessons**: a lesson seen 3 times becomes a proposed rule, applied only on your yes.
+- **Budget-aware token-saver**: reads less as your usage nears its limit. If it can't check your usage, it saves tokens the usual way. Your plan limit always applies.
+- **Self-building launch kit**: `before-after-shots` hands its best pair to `social-launch-kit`, which drafts posts. Never posts.
+
+Full details in `CHANGELOG.md`.
 
 ## Install
 
 Download a zip from this release's assets. `open-skills-all.zip` holds all
-nine skills; each skill also has its own zip (for example `token-saver.zip`).
+thirteen skills and the shared example config; each skill also has its own zip (for example `token-saver.zip`).
 Every zip includes its own installer.
 
 - **Mac:** unzip, then double-click `Install.command` and answer the two
@@ -50,5 +64,23 @@ project and is not part of this release. This pack ships only the skill
 (instructions and an example config), not the app binary. You need the app's
 `kbsign` command on your PATH, or set `kbsign_bin` in the skill's
 `config.local.yml`.
+
+## Release assets
+
+Attach these to the v1.2.0 GitHub release (they are not in the repo files):
+
+- `open-skills-all.zip` (all thirteen skills, installer and example config)
+- one zip per skill: `before-after-shots.zip`, `brief-writer.zip`, `build-naming.zip`,
+  `business-advanced.zip`, `fine-print.zip`, `keyboard-in-use-sign.zip`,
+  `lean-coding.zip`, `lessons.zip`, `no-loop-testing.zip`, `run-reviewer.zip`,
+  `social-launch-kit.zip`, `token-lean-overseer.zip`, `token-saver.zip`
+- `open-skills-explained.mp4` (full-quality explainer, about 94 MiB) and
+  `open-skills-explained-4k-master.mp4` (4K master, about 278 MiB). A 1080p web
+  version (under 24 MB) is in the repo at `docs/open-skills-explained.mp4`.
+  The explainer still says twelve skills; it was finished before
+  `build-naming` was added to this pack. This cut updates the budget-aware
+  card and renames Ultimate Lawyer to Fine Print on screen. Lily still says
+  “Ultimate Lawyer” in the existing take (not re-recorded).
+  The teaser, banners and pack copy now say thirteen.
 
 Made by Neech Media. MIT licence.

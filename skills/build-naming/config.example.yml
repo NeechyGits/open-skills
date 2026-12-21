@@ -1,0 +1,13 @@
+# Copy this file to config.local.yml (git-ignored). All keys are optional.
+
+# registry_path: ~/Developer/current-builds.json
+# older_builds_dir: ~/Developer/Older builds
+# current_apps_dir: ~/Applications
+# Scans must recurse into subfolders of current_apps_dir
+# (company or group folders, e.g. ~/Applications/Neech Media).
+# date_format: "D Mon YYYY"     # e.g. 5 Dec 2026
+
+# Paths this skill must never rename or move (in addition to a brief's
+# do-not-touch list). Use absolute paths or ~.
+# protected:
+#   - ~/Developer/example-live-app

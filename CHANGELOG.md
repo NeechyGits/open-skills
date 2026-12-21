@@ -1,0 +1,52 @@
+# Changelog
+
+## v1.2.0 (December 2026)
+
+Thirteen skills, and the original ten can now work together on their own.
+- `build-naming`: keeps the current build under a clean name, files older
+  standalone copies with date and version, and records a local current-builds
+  registry so agents always open the right copy. Never deletes. When the
+  registry is missing, scans must recurse into company or group subfolders
+  of `current_apps_dir` (a top-level glob misses apps such as
+  `~/Applications/Neech Media/Stick Parkour.app`). The explainer
+  video still says twelve skills. This cut updates the budget-aware card and
+  renames Ultimate Lawyer to Fine Print on screen; Lily still says “Ultimate
+  Lawyer” in the existing take (not re-recorded). The teaser, banners and pack
+  copy now say thirteen.
+
+### New skills
+- `fine-print` (renamed from `ultimate-lawyer`): a risk review that starts with an infringement
+  scan (licences, copied assets, look-alikes, AI provenance), then privacy,
+  terms, store rules, contracts and a pre-launch checklist. Not legal advice.
+- `business-advanced`: the small-business jobs many people are never taught
+  (ABN, GST, BAS, invoices, tax, fees, refunds), plus companies, cash flow,
+  pricing, grants and hiring. Not financial or tax advice.
+
+### Upgrades
+- **Autonomy dial.** Set each skill to `ask`, `suggest` or `act` in a shared
+  `open-skills.local.yml` (example: `install/open-skills.example.yml`) or in
+  the skill's own `config.local.yml`. `act` fixes small things itself, but no
+  skill ever pushes, deletes, sends, spends or publishes on its own.
+- **Hand-offs.** `brief-writer` numbers its rounds; on a REDO, `run-reviewer`
+  writes the follow-up brief itself, capped at `max_rounds` (default 2), so
+  there are no loops.
+- **Self-improving lessons.** A lesson seen 3 or more times becomes a proposed
+  rule diff for that skill's `SKILL.md`, applied only when you say yes.
+- **Budget-aware token-saver.** Reads a usage snapshot (`~/.neech-usage/*.json`,
+  the AI Usage overlay's `calibration.json`, or a small documented JSON format
+  any tool can write) and tightens reads as limits near. If it can't check your
+  usage, it saves tokens the usual way. Your plan limit always applies.
+- **Self-building launch kit.** `before-after-shots` writes a `handoff.md` with
+  its best pair and the round summary, and `social-launch-kit` drafts posts from
+  it. Drafts only; nothing is posted.
+- `token-lean-overseer` follows the round cap and the budget tiers.
+
+### Other
+- `open-skills-all.zip` now packs all thirteen skills and the shared example config.
+- New explainer video covering all twelve skills and the five upgrades (warmer, faster narration, the original Neech Media sting), with per-skill clips in `docs/clips/`, a 9:16 social cut, and the renderer source in `video-src/`.
+
+## v1.0.0
+
+The first ten skills: `token-saver`, `lean-coding`, `lessons`, `brief-writer`,
+`run-reviewer`, `no-loop-testing`, `before-after-shots`, `social-launch-kit`,
+`keyboard-in-use-sign` and `token-lean-overseer`.

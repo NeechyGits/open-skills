@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist-zips"
 EXTRAS = ["install/Install.command", "install/install.sh", "install/install.ps1",
-          "install/INSTALL.txt", "LICENSE"]
+          "install/INSTALL.txt", "install/open-skills.example.yml", "LICENSE"]
 EXECUTABLE = {"Install.command", "install.sh"}
 SKIP = {"config.local.yml", ".DS_Store"}  # personal config never ships
 
@@ -48,14 +48,22 @@ def pack(zip_name, top, sub, skills):
     print(f"built dist-zips/{zip_name}  {(OUT / zip_name).stat().st_size} bytes, {len(modes)} files")
 
 
+# Skills still to be released: own zip only, not in open-skills-all.zip. Empty since v1.2.
+V12_COMING = frozenset()
+
+
 def main():
     skills = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
     if not skills:
         sys.exit("no skills found under skills/")
+    released = [s for s in skills if s not in V12_COMING]
+    coming = [s for s in skills if s in V12_COMING]
     OUT.mkdir(exist_ok=True)
     for skill in skills:
         pack(f"{skill}.zip", f"open-skills-{skill}", "", [skill])
-    pack("open-skills-all.zip", "open-skills-all", "skills/", skills)
+    pack("open-skills-all.zip", "open-skills-all", "skills/", released)
+    if coming:
+        print(f"v1.2 (coming), packed individually, not in open-skills-all.zip: {', '.join(coming)}")
 
 
 if __name__ == "__main__":

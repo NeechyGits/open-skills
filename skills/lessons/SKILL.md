@@ -37,3 +37,24 @@ Suggested layout: a `## General` section, then one `## <repo name>` section per 
 - Do not edit other repos' sections except to add a General lesson.
 - Do not put secrets, tokens, personal details or user data in it.
 - Do not commit it to git, and do not copy it into an app repo.
+
+## Repeated lessons become rules
+- When a new lesson matches an existing bullet, update that bullet instead and
+  add or bump a count: `(seen 2)`, `(seen 3)`.
+- At `(seen 3)` or more, if the lesson is about how one skill should work,
+  propose a rule: a unified diff adding one short bullet to that skill's
+  `SKILL.md`, saved as `lesson-proposals/<skill>-<date>.diff` next to the
+  lessons file. Name it in your final summary.
+- Apply it only after the user says yes, and only to the copy they name. Then
+  mark the lesson `(promoted <date>)` so it is not proposed again.
+- Never propose a rule that removes a safety, test or approval step.
+
+## Autonomy (optional)
+Read `autonomy.lessons` (else `autonomy.default`) from `open-skills.local.yml` in
+your skills folder; an `autonomy:` key in this folder's `config.local.yml` wins.
+Missing means `ask`.
+- `ask`: do the task, and ask before anything extra.
+- `suggest`: do the task, and list small extra fixes in the summary without making them.
+- `act`: merge duplicate bullets and bump `(seen N)` counts yourself. A rule diff still needs a yes.
+- At every level: never push, delete, send, spend, publish or skip an approval on
+  your own. Those always ask.

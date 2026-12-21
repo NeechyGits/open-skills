@@ -1,0 +1,27 @@
+# open-skills shared settings (v1.2). Copy this file to open-skills.local.yml in
+# your skills folder, for example ~/.claude/skills/open-skills.local.yml or
+# ~/.cursor/skills/open-skills.local.yml. All keys are optional, and the
+# .local.yml file is git-ignored so it never gets committed.
+
+# Autonomy dial, per skill: ask | suggest | act   (default: ask)
+#   ask      do the task, ask before anything extra
+#   suggest  do the task, list small extra fixes in the summary, make none
+#   act      also make small, reversible, in-scope fixes and report each one
+# At every level a skill never pushes, deletes, sends, spends, publishes or
+# skips an approval on its own. Those always ask.
+# autonomy:
+#   default: ask
+#   lessons: act              # merge duplicates, bump (seen N) counts
+#   run-reviewer: act         # save the follow-up brief on REDO
+#   before-after-shots: act   # hand the best pair to social-launch-kit
+#   token-saver: act          # apply the budget tiers without asking
+
+# Hand-offs: brief-writer -> run -> run-reviewer -> follow-up brief
+# max_rounds: 2
+
+# Budget-aware token-saver: usage snapshots to read (highest fresh percent wins)
+# usage_files:
+#   - ~/.neech-usage/*.json
+#   - ~/Library/Application Support/AI Usage/calibration.json
+# budget_tight_at: 60         # percent used
+# budget_minimal_at: 85

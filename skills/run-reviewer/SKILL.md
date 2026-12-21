@@ -36,3 +36,22 @@ Leftovers: <unfinished items, open questions, next-round notes; or "none">
 ```
 REDO only for a real defect, broken promise or unsafe change. Say what
 the redo must fix in one line.
+
+## On REDO: the follow-up brief
+- Write the next brief in `brief-writer`'s format: the same protected list, git
+  and test rules, and only the items the redo must fix, each with a "done when".
+- Save it beside READY as `BRIEF-<round>-r<n+1>.md` and name it under
+  Leftovers. With `ask` or `suggest`, print it instead of saving it.
+- Cap: after round `max_rounds` (default 2), write no more briefs. Say
+  "REDO, round cap reached, needs a person" and list what is still wrong.
+- Never start the run yourself.
+
+## Autonomy (optional)
+Read `autonomy.run-reviewer` (else `autonomy.default`) from `open-skills.local.yml` in
+your skills folder; an `autonomy:` key in this folder's `config.local.yml` wins.
+Missing means `ask`.
+- `ask`: do the task, and ask before anything extra.
+- `suggest`: do the task, and list small extra fixes in the summary without making them.
+- `act`: on REDO, save the follow-up brief yourself (see above).
+- At every level: never push, delete, send, spend, publish or skip an approval on
+  your own. Those always ask.

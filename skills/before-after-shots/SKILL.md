@@ -34,3 +34,20 @@ Read `config.local.yml` next to this file if it exists (copy
 ## Report
 List the pair paths and captions in READY. If a shot could not be taken,
 say why; do not fake a "before" from the new build.
+
+## Hand-off to social-launch-kit
+After picking the best pairs, write `handoff.md` in the social folder: the best
+pair's two paths and caption first, then the others, then a 3-5 line round
+summary from READY (what changed, for whom, the headline result).
+- With `act`, run `social-launch-kit` on it next. Otherwise say it is ready.
+- Drafts only from here; nothing is posted.
+
+## Autonomy (optional)
+Read `autonomy.before-after-shots` (else `autonomy.default`) from `open-skills.local.yml` in
+your skills folder; an `autonomy:` key in this folder's `config.local.yml` wins.
+Missing means `ask`.
+- `ask`: do the task, and ask before anything extra.
+- `suggest`: do the task, and list small extra fixes in the summary without making them.
+- `act`: write the hand-off and start `social-launch-kit` drafts yourself.
+- At every level: never push, delete, send, spend, publish or skip an approval on
+  your own. Those always ask.

@@ -1,0 +1,2 @@
+silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.12,areverse,atempo=1.08,equalizer=f=200:t=o:w=1.2:g=2,equalizer=f=3500:t=o:w=0.8:g=-1.5,highshelf=f=11000:t=o:w=0.8:g=1.5,acompressor=threshold=0.15:ratio=2:attack=40:release=250:knee=3:makeup=1.1:detection=rms,alimiter=limit=0.95
+New lines (01-intro, 13-19) went through the same chain from narration/new-raw/.

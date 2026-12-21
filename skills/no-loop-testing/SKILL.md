@@ -32,3 +32,13 @@ Tests: <n> pass, <n> fail, <n> flaky, <n> not run
 - NOT RUN <test>: <why>
 ```
 Never imply a pass. If a full suite was not re-run after a fix, say so.
+
+## Autonomy (optional)
+Read `autonomy.no-loop-testing` (else `autonomy.default`) from `open-skills.local.yml` in
+your skills folder; an `autonomy:` key in this folder's `config.local.yml` wins.
+Missing means `ask`.
+- `ask`: do the task, and ask before anything extra.
+- `suggest`: do the task, and list small extra fixes in the summary without making them.
+- `act`: log a flaky test to `FLAKY.md` and move on without asking.
+- At every level: never push, delete, send, spend, publish or skip an approval on
+  your own. Those always ask.
