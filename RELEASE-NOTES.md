@@ -74,13 +74,5 @@ Attach these to the v1.2.0 GitHub release (they are not in the repo files):
   `business-advanced.zip`, `fine-print.zip`, `keyboard-in-use-sign.zip`,
   `lean-coding.zip`, `lessons.zip`, `no-loop-testing.zip`, `run-reviewer.zip`,
   `social-launch-kit.zip`, `token-lean-overseer.zip`, `token-saver.zip`
-- `open-skills-explained.mp4` (full-quality explainer, about 94 MiB) and
-  `open-skills-explained-4k-master.mp4` (4K master, about 278 MiB). A 1080p web
-  version (under 24 MB) is in the repo at `docs/open-skills-explained.mp4`.
-  The explainer still says twelve skills; it was finished before
-  `build-naming` was added to this pack. This cut updates the budget-aware
-  card and renames Ultimate Lawyer to Fine Print on screen. Lily still says
-  “Ultimate Lawyer” in the existing take (not re-recorded).
-  The teaser, banners and pack copy now say thirteen.
 
 Made by Neech Media. MIT licence.

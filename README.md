@@ -28,48 +28,6 @@
   <a href="#-licence-and-contributing">Licence</a>
 </p>
 
-## 🎬 Watch it in 5 minutes
-
-<p align="center">
-  <a href="docs/open-skills-explained.mp4"><img src="docs/teaser.gif" alt="Open Skills explainer: all thirteen skills and the five v1.2 upgrades" width="640"></a>
-</p>
-
-Watch it here: [`docs/open-skills-explained.mp4`](docs/open-skills-explained.mp4) (1080p web version). The full-quality cut and the 4K master are downloads on the [v1.2.0 release](https://github.com/NeechyGits/open-skills/releases/tag/v1.2.0). Every skill and upgrade has its own short clip:
-
-<details>
-<summary>Per-skill clips (1080p, under 6 MB each)</summary>
-
-| Skill or upgrade | Clip |
-|---|---|
-| token-saver | [`03-token-saver.mp4`](docs/clips/03-token-saver.mp4) |
-| lean-coding | [`04-lean-coding.mp4`](docs/clips/04-lean-coding.mp4) |
-| lessons | [`05-lessons.mp4`](docs/clips/05-lessons.mp4) |
-| brief-writer | [`06-brief-writer.mp4`](docs/clips/06-brief-writer.mp4) |
-| run-reviewer | [`07-run-reviewer.mp4`](docs/clips/07-run-reviewer.mp4) |
-| no-loop-testing | [`08-no-loop-testing.mp4`](docs/clips/08-no-loop-testing.mp4) |
-| before-after-shots | [`09-before-after-shots.mp4`](docs/clips/09-before-after-shots.mp4) |
-| social-launch-kit | [`10-social-launch-kit.mp4`](docs/clips/10-social-launch-kit.mp4) |
-| keyboard-in-use-sign | [`11-keyboard-in-use-sign.mp4`](docs/clips/11-keyboard-in-use-sign.mp4) |
-| token-lean-overseer | [`12-token-lean-overseer.mp4`](docs/clips/12-token-lean-overseer.mp4) |
-| fine-print | [`13-fine-print.mp4`](docs/clips/13-fine-print.mp4) |
-| business-advanced | [`14-business-advanced.mp4`](docs/clips/14-business-advanced.mp4) |
-| v1.2: autonomy dial | [`15-autonomy-dial.mp4`](docs/clips/15-autonomy-dial.mp4) |
-| v1.2: hand-offs | [`16-hand-offs.mp4`](docs/clips/16-hand-offs.mp4) |
-| v1.2: self-improving lessons | [`17-self-improving.mp4`](docs/clips/17-self-improving.mp4) |
-| v1.2: budget-aware token-saver | [`18-budget-aware.mp4`](docs/clips/18-budget-aware.mp4) |
-| v1.2: self-building launch kit | [`19-launch-kit.mp4`](docs/clips/19-launch-kit.mp4) |
-
-A 9:16 cut for social is at [`docs/open-skills-social-9x16.mp4`](docs/open-skills-social-9x16.mp4). The film's source is in [`video-src/`](video-src/).
-
-> [!NOTE]
-> The explainer video and the 9:16 social cut still say **twelve** skills;
-> they were finished before `build-naming` was added to this v1.2.0 pack.
-> This cut updates the budget-aware card and renames Ultimate Lawyer to Fine Print
-> on screen. Lily still says “Ultimate Lawyer” in the existing take (not re-recorded).
-> The teaser, banners and pack copy now say thirteen.
-
-</details>
-
 ## 🧰 Skill gallery
 
 | | Skill | What it does |
