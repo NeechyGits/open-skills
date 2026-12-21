@@ -4,7 +4,7 @@
 # older_builds_dir: ~/Developer/Older builds
 # current_apps_dir: ~/Applications
 # Scans must recurse into subfolders of current_apps_dir
-# (company or group folders, e.g. ~/Applications/Neech Media).
+# (company or group folders, e.g. ~/Applications/My Studio).
 # date_format: "D Mon YYYY"     # e.g. 5 Dec 2026
 
 # Paths this skill must never rename or move (in addition to a brief's

@@ -15,6 +15,8 @@ Everything needed to rebuild the explainer film, minus the big intermediates (fr
 | `narration/script.md` | Spoken text per scene (the renderer reads it for on-screen timing). |
 | `tools/` | `render-all.sh` (4K in batches), `make-clips.sh` (per-skill clips), `vtool.swift` (re-encode, trim, resize; no ffmpeg on the Mac), `times.py`. |
 
+Narration audio was generated on a paid ElevenLabs Creator plan (commercial licence included).
+
 ## Rebuild
 
 ```sh

@@ -1,6 +1,7 @@
 # Open Skills explainer narration
 
 Voice: Lily — Velvety Actress (`pFZP5JQG7iQjIQuC4Bku`), model `eleven_v3`.
+Narration audio was generated on a paid ElevenLabs Creator plan (commercial licence included).
 Spoken as written. One take per section, consistent settings.
 
 Total characters: 2688 (spoken). This install recut used 350 credits (349.97 billed). Remaining credits unknown (`account_get_usage` needs `user_read`).

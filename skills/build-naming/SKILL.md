@@ -5,7 +5,7 @@ description: Use before building, packaging, exporting or opening "the app" or "
 
 # Build naming
 
-The newest build of a product keeps a clean name, like `Stick Parkour.app`.
+The newest build of a product keeps a clean name, like `My App.app`.
 Older standalone copies are renamed and filed, never deleted. Build outputs
 inside a repo stay where the scripts put them. A local registry records which
 copy is current, so a request to open or test "the app" always resolves to
@@ -43,7 +43,7 @@ Do this only after the new build exists and has been checked enough to trust.
    `repo_builds` in the registry. Do not rename or move them.
 2. **Standalone current:** if this build is the one people should open, give
    it the clean product name in `current_apps_dir` (or the current path
-   already in the registry), for example `Stick Parkour.app`. Prefer copying
+   already in the registry), for example `My App.app`. Prefer copying
    with `ditto` (or an equivalent whole-bundle copy) from the repo output,
    so the repo copy stays put.
 3. **Previous standalone:** rename it to:
@@ -52,7 +52,7 @@ Do this only after the new build exists and has been checked enough to trust.
 
    then move the renamed bundle into `older_builds_dir/<App>/`. Use the
    previous copy's own version and its modification date. Examples:
-   `Stick Parkour (old · 3 Dec 2026 · v1.3).app`.
+   `My App (old · 3 Dec 2026 · v1.3).app`.
 4. **Same-version rebuilds:** if the version string is unchanged, add the
    build number, and if that is also unchanged, a short commit hash:
 
@@ -93,9 +93,9 @@ the registry, rename, move or copy anything until the user agrees.
 1. Check `registry_path` first (`~/Developer/current-builds.json` by default).
 2. Look in `current_apps_dir` (default `~/Applications`) and in
    `/Applications`. Recurse into subfolders. People often keep apps in a
-   company or group folder, for example `~/Applications/Neech Media/`. A
-   top-level glob such as `~/Applications/*Parkour*` will miss
-   `~/Applications/Neech Media/Stick Parkour.app`. Search recursively for
+   company or group folder, for example `~/Applications/My Studio/`. A
+   top-level glob such as `~/Applications/*My App*` will miss
+   `~/Applications/My Studio/My App.app`. Search recursively for
    `*.app` (for example `**/*.app/Contents/Info.plist`), or list each
    subfolder. Do not stop at the top of `current_apps_dir`.
 3. Look in `older_builds_dir`.
@@ -134,7 +134,7 @@ the registry, rename, move or copy anything until the user agrees.
 - **Games with a build per platform.** One product, several currents. Use
   `platforms` (`mac`, `ios`, `android`, `windows`, and so on). A Mac app and
   an iOS export can both be current. Keep the platform in the clean name
-  (`Stick Parkour iOS.app`) or in a platform subfolder of
+  (`My App iOS.app`) or in a platform subfolder of
   `current_apps_dir`. File older copies per platform, not into one heap.
 - **Never rename inside a `.app`.** Do not rename `Contents`, the executable,
   frameworks, plug-ins or anything else under the bundle. The wrapper's
@@ -161,31 +161,31 @@ JSON object. `version` is the schema version (currently `1`).
   "older_builds_dir": "~/Developer/Older builds",
   "current_apps_dir": "~/Applications",
   "products": {
-    "Stick Parkour": {
-      "clean_name": "Stick Parkour",
+    "My App": {
+      "clean_name": "My App",
       "line": "overhaul",
       "current": {
-        "path": "~/Applications/Stick Parkour.app",
+        "path": "~/Applications/My App.app",
         "version": "0.7.0",
         "build": "11",
         "branch": "overhaul-2026-11-30",
         "kind": "standalone",
-        "bundle_id": "com.example.stickparkour",
+        "bundle_id": "com.example.myapp",
         "updated": "2026-12-05T03:26:00+08:00"
       },
       "platforms": {
-        "mac": { "path": "~/Applications/Stick Parkour.app", "version": "0.7.0", "build": "11" }
+        "mac": { "path": "~/Applications/My App.app", "version": "0.7.0", "build": "11" }
       },
       "sources": [
         {
-          "path": "~/Developer/stick-parkour-overhaul",
+          "path": "~/Developer/my-app-overhaul",
           "branch": "overhaul-2026-11-30",
           "role": "active"
         }
       ],
       "repo_builds": [
         {
-          "path": "~/Developer/stick-parkour-overhaul/build/StickParkour.app",
+          "path": "~/Developer/my-app-overhaul/build/MyApp.app",
           "version": "0.7.0",
           "build": "11",
           "branch": "overhaul-2026-11-30",
@@ -194,7 +194,7 @@ JSON object. `version` is the schema version (currently `1`).
       ],
       "older": [
         {
-          "path": "~/Developer/Older builds/Stick Parkour/Stick Parkour (old · 1 Dec 2026 · v0.6.0).app",
+          "path": "~/Developer/Older builds/My App/My App (old · 1 Dec 2026 · v0.6.0).app",
           "version": "0.6.0",
           "build": "10",
           "named_on": "2026-12-05"

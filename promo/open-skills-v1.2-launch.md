@@ -26,7 +26,7 @@ New: an autonomy dial (ask, suggest or act), hand-offs between skills with a two
 Two new skills too: Fine Print (a licence and look-alike risk check, not legal advice) and Business Advanced (ABN, GST, tax, pricing and hiring in plain English). This pack also includes Build Naming, which keeps the current build's name clean and files older copies clearly.
 Free under the MIT licence: [LINK]
 
-## 2. Creator's personal account (Josh)
+## 2. Creator's personal account
 I kept burning through my Claude limit and fixing the same mistakes, so I wrote down the habits that worked and turned them into skills. v1.2 adds the ones I wished I had: a dial for how much the AI does on its own, and one that checks for copyright and look-alike problems before I sell anything. They're free. [LINK]
 #BuildInPublic #ClaudeCode #IndieDev
 
