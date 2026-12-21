@@ -1,57 +1,12 @@
 ---
 name: run-reviewer
-description: Cheap review of a finished run. Reads only the READY file, git diff --stat and evidence screenshots, then gives a KEEP or REDO verdict. Use when asked to review, check or grade a completed round.
+description: Cheap review of a finished run from its READY file and git diff --stat; gives KEEP or REDO. Use to review or grade a completed round.
 ---
-
 # Run reviewer
-
-Judge a finished run from its summary, not by re-doing it. Keep it cheap.
-
-## Read only
-1. The run's `READY-FOR-REVIEW*.md` (newest one). Focus on changes,
-   tests, unresolved items.
-2. `git diff --stat` (or `git show --stat <hash>` if committed). Do not
-   read the full diff unless one file looks wrong; then read only that hunk.
-3. Evidence screenshots named in READY. Look at them; do not recapture.
-
-## Never
-- Read full logs, transcripts or test output. If READY cites a log, grep
-  it for the one line you need.
-- Re-run tests, builds or apps. Note "not verified" instead.
-- Edit, commit, revert or delete anything.
-
-## Check
-- Did it do what the brief asked, and nothing it was told not to?
-- Do the tests in READY say pass / fail / not run honestly?
-- Does the diff size match the claimed change? Any surprise files?
-- Do the shots show the claimed result?
-
-## Output (short)
-```
-Verdict: KEEP | REDO
-- <what works / what is wrong, with file or shot>
-- <test honesty / risk>
-- <scope: surprise files or missing tasks>
-Leftovers: <unfinished items, open questions, next-round notes; or "none">
-```
-REDO only for a real defect, broken promise or unsafe change. Say what
-the redo must fix in one line.
-
-## On REDO: the follow-up brief
-- Write the next brief in `brief-writer`'s format: the same protected list, git
-  and test rules, and only the items the redo must fix, each with a "done when".
-- Save it beside READY as `BRIEF-<round>-r<n+1>.md` and name it under
-  Leftovers. With `ask` or `suggest`, print it instead of saving it.
-- Cap: after round `max_rounds` (default 2), write no more briefs. Say
-  "REDO, round cap reached, needs a person" and list what is still wrong.
-- Never start the run yourself.
-
-## Autonomy (optional)
-Read `autonomy.run-reviewer` (else `autonomy.default`) from `open-skills.local.yml` in
-your skills folder; an `autonomy:` key in this folder's `config.local.yml` wins.
-Missing means `ask`.
-- `ask`: do the task, and ask before anything extra.
-- `suggest`: do the task, and list small extra fixes in the summary without making them.
-- `act`: on REDO, save the follow-up brief yourself (see above).
-- At every level: never push, delete, send, spend, publish or skip an approval on
-  your own. Those always ask.
+Judge from the summary; don't redo the work.
+- Read only: newest READY-FOR-REVIEW*.md (changes, tests, unresolved); git diff --stat (one suspicious hunk at most); the evidence shots READY names (view, don't recapture).
+- Never read full logs/transcripts (grep one line), re-run anything, or edit/commit/revert/delete.
+- Check: brief done and nothing forbidden; tests honest (pass/fail/not run); diff size fits; no surprise files; shots show the claim.
+- Output: "Verdict: KEEP|REDO" + 3 short bullets (works/wrong, test honesty, scope) + "Leftovers:". REDO only for a real defect, broken promise or unsafe change, with a one-line fix list.
+- On REDO write the next brief in brief-writer format (redo items only, each with done-when) as BRIEF-<round>-r<n+1>.md beside READY and name it in Leftovers; with ask/suggest print it instead. After max_rounds (default 2) write none: "REDO, round cap reached, needs a person". Never start the run.
+Autonomy: autonomy.run-reviewer else default; missing = ask. Never push, delete, send, spend or publish unasked.

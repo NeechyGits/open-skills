@@ -25,7 +25,7 @@ check "Install.command and install.sh are executable after unzip" '[ -x "$all/In
 check "zip has INSTALL.txt, LICENSE, install.ps1, shared example config" '[ -f "$all/open-skills.example.yml" ] && [ -f "$all/INSTALL.txt" ] && [ -f "$all/LICENSE" ] && [ -f "$all/install.ps1" ]'
 NONINTERACTIVE=1 "$all/install.sh" >"$tmp/run1.log" 2>&1
 check "first run exits 0" "[ $? = 0 ]"
-check "13 skills landed, each with SKILL.md" '[ "$(count "$sk/*/SKILL.md")" = 13 ]'
+check "14 skills landed, each with SKILL.md" '[ "$(count "$sk/*/SKILL.md")" = 14 ]'
 check "first run made no backups" '[ ! -e "$bk" ]'
 
 # 4: second run backs up, does not overwrite
@@ -33,8 +33,8 @@ echo "edited by test" >>"$sk/lessons/SKILL.md"
 echo "mine: yes" >"$sk/brief-writer/config.local.yml"
 sh "$all/install.sh" --yes >"$tmp/run2.log" 2>&1
 check "second run exits 0" "[ $? = 0 ]"
-check "second run: 13 backups beside the skills folder" '[ "$(count "$bk/*.bak-*/SKILL.md")" = 13 ]'
-check "second run: still exactly 13 skills, no backups inside the skills folder" '[ "$(count "$sk/*/SKILL.md")" = 13 ]&& [ "$(count "$sk/*.bak-*")" = 0 ]'
+check "second run: 14 backups beside the skills folder" '[ "$(count "$bk/*.bak-*/SKILL.md")" = 14 ]'
+check "second run: still exactly 14 skills, no backups inside the skills folder" '[ "$(count "$sk/*/SKILL.md")" = 14 ]&& [ "$(count "$sk/*.bak-*")" = 0 ]'
 check "edited copy kept in the backup, fresh copy installed" 'grep -q "edited by test" "$bk"/lessons.bak-*/SKILL.md && ! grep -q "edited by test" "$sk/lessons/SKILL.md"'
 check "config.local.yml carried over" 'grep -q "mine: yes" "$sk/brief-writer/config.local.yml"'
 

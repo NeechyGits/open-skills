@@ -1,6 +1,6 @@
 # Open Skills v1.2.0
 
-Thirteen [Claude Code](https://claude.com/claude-code) skills for lean, careful
+Fourteen [Claude Code](https://claude.com/claude-code) skills for lean, careful
 coding sessions. Each skill is a small folder of plain-text instructions. Free
 to use under the MIT licence.
 
@@ -8,7 +8,7 @@ to use under the MIT licence.
 
 - `token-saver`: session-wide habits for spending fewer tokens without skipping tests or approvals.
 - `lean-coding`: find before you read, small edits, focused tests, short summaries, and a guard against removing features by accident.
-- `lessons`: a local, dated lessons file per repo; read it at the start of a run, add to it at the end.
+- `lessons`: a tiny local lessons loop; read only the short digest at the start of a run, append 1-3 dated lessons to the inbox at the end.
 - `brief-writer`: turns a plan into a compact, safe brief for an unattended run.
 - `run-reviewer`: a cheap KEEP or REDO review of a finished run.
 - `no-loop-testing`: each test once, at most 2 attempts on a failure, flaky tests logged.
@@ -19,12 +19,18 @@ to use under the MIT licence.
 - `fine-print` (new): a risk review, starting with an infringement and look-alike scan. Not legal advice.
 - `business-advanced` (new): plain-English small-business basics, then companies, cash flow, pricing, grants and hiring. Not financial or tax advice.
 - `build-naming` (added to this pack): keeps the current build under a clean name, files older standalone copies with date and version, and records a local registry so agents open the right copy. Never deletes. Scans must recurse into company or group subfolders of the apps folder, not only the top level.
+- `pre-publish-gate` (new): mandatory check before anything is published publicly; scans for secrets, personal data, ethical, legal and reputational risks, and confirms published files match the latest source. Logs every run; nothing is published unless every check passes.
+
+## Updated in v1.2.0
+
+- Nine skills (`brief-writer`, `build-naming`, `keyboard-in-use-sign`, `lean-coding`, `lessons`, `no-loop-testing`, `run-reviewer`, `token-lean-overseer`, `token-saver`) are now the shorter, token-trimmed versions, with the same rules and safety limits.
+- `pre-publish-gate` added, bringing the pack to fourteen skills.
 
 ## New in v1.2
 
 - **Autonomy dial**: `ask`, `suggest` or `act` per skill, in a shared `open-skills.local.yml`. No skill ever pushes, deletes, sends, spends or publishes on its own.
 - **Hand-offs**: on a REDO, `run-reviewer` writes the follow-up brief, capped at 2 rounds.
-- **Self-improving lessons**: a lesson seen 3 times becomes a proposed rule, applied only on your yes.
+- **Pre-publish gate**: `pre-publish-gate` (new) checks anything about to go public for secrets, personal data, ethics and legal risk, and freshness, and logs the result. Nothing is published unless every check passes.
 - **Budget-aware token-saver**: reads less as your usage nears its limit. If it can't check your usage, it saves tokens the usual way. Your plan limit always applies.
 - **Self-building launch kit**: `before-after-shots` hands its best pair to `social-launch-kit`, which drafts posts. Never posts.
 
@@ -33,7 +39,7 @@ Full details in `CHANGELOG.md`.
 ## Install
 
 Download a zip from this release's assets. `open-skills-all.zip` holds all
-thirteen skills and the shared example config; each skill also has its own zip (for example `token-saver.zip`).
+fourteen skills and the shared example config; each skill also has its own zip (for example `token-saver.zip`).
 Every zip includes its own installer.
 
 - **Mac:** unzip, then double-click `Install.command` and answer the two
@@ -69,10 +75,10 @@ project and is not part of this release. This pack ships only the skill
 
 Attach these to the v1.2.0 GitHub release (they are not in the repo files):
 
-- `open-skills-all.zip` (all thirteen skills, installer and example config)
+- `open-skills-all.zip` (all fourteen skills, installer and example config)
 - one zip per skill: `before-after-shots.zip`, `brief-writer.zip`, `build-naming.zip`,
   `business-advanced.zip`, `fine-print.zip`, `keyboard-in-use-sign.zip`,
   `lean-coding.zip`, `lessons.zip`, `no-loop-testing.zip`, `run-reviewer.zip`,
-  `social-launch-kit.zip`, `token-lean-overseer.zip`, `token-saver.zip`
+  `pre-publish-gate.zip`, `social-launch-kit.zip`, `token-lean-overseer.zip`, `token-saver.zip`
 
 Made by Neech Media. MIT licence.

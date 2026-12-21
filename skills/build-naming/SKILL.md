@@ -1,6 +1,6 @@
 ---
 name: build-naming
-description: Use before building, packaging, exporting or opening "the app" or "the game", and whenever a project has more than one build on disk. Keeps the current build under a clean name, renames older standalone copies with date and version, records everything in a local current-builds registry, and resolves "open the app" through that list so agents never pick the wrong copy.
+description: Use before building, packaging, exporting or opening an app or game, or when several builds exist: the newest keeps the clean name, older copies get date and version, all tracked in the current-builds registry so the right copy opens.
 ---
 
 # Build naming

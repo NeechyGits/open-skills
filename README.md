@@ -2,14 +2,14 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner.svg" alt="open-skills: thirteen lean, careful skills for AI coding agents. Made by Neech Media." width="100%">
+    <img src="assets/banner.svg" alt="open-skills: fourteen lean, careful skills for AI coding agents. Made by Neech Media." width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2ea44f?style=for-the-badge" alt="Licence: MIT"></a>
   <a href="https://github.com/NeechyGits/open-skills/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-009bd3?style=for-the-badge" alt="Release v1.2.0"></a>
-  <a href="skills"><img src="https://img.shields.io/badge/skills-13-d21f55?style=for-the-badge" alt="13 skills"></a>
+  <a href="skills"><img src="https://img.shields.io/badge/skills-14-d21f55?style=for-the-badge" alt="14 skills"></a>
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-ready-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Works with Claude Code"></a>
   <a href="https://cursor.com"><img src="https://img.shields.io/badge/Cursor-ready-1f2430?style=for-the-badge&logo=cursor&logoColor=white" alt="Works with Cursor"></a>
   <img src="assets/made-in-australia.svg" alt="Made in Australia" height="28">
@@ -34,8 +34,8 @@
 | :-: | --- | --- |
 | 🪙 | [`token-saver`](skills/token-saver/SKILL.md) | Session-wide habits for spending fewer tokens: focused context, bounded output, coordinated helpers, sensible polling, without skipping tests or approvals. |
 | 🎯 | [`lean-coding`](skills/lean-coding/SKILL.md) | Coding-specific token hygiene: find before you read, small edits, focused tests, short summaries, plus a "never cut" list and a feature guard so nothing gets removed by accident. |
-| 📓 | [`lessons`](skills/lessons/SKILL.md) | A local, dated lessons file per repo: read relevant lessons at the start of a run, append 1-5 new ones at the end, keep it small. |
-| 📝 | [`brief-writer`](skills/brief-writer/SKILL.md) | Turns a plan into a compact run brief: skills to load, do-not-touch list, local commits only, each test once (max 2 retries), READY file, evidence folder. |
+| 📓 | [`lessons`](skills/lessons/SKILL.md) | A tiny local lessons loop: at the start of a run read only the short lessons digest (plus your project's file), and at the end append 1-3 dated lessons to the lessons inbox. Never read the archive whole. |
+| 📝 | [`brief-writer`](skills/brief-writer/SKILL.md) | Turns a plan into a compact run brief: what to read, do-not-touch list, local commits only, each test once (max 2 retries), READY file, evidence folder. |
 | 🔍 | [`run-reviewer`](skills/run-reviewer/SKILL.md) | Cheap review of a finished run from its READY file, `git diff --stat` and screenshots only: KEEP or REDO, three bullets, leftovers. |
 | 🧪 | [`no-loop-testing`](skills/no-loop-testing/SKILL.md) | Each test once, at most 2 attempts on failure, flaky tests logged to `FLAKY.md`, short honest pass/fail summary. |
 | 📸 | [`before-after-shots`](skills/before-after-shots/SKILL.md) | Matching before/after screenshots at the same sizes and states; best 2-3 pairs kept with captions; never logs or secrets in images. |
@@ -45,6 +45,7 @@
 | ⚖️ | [`fine-print`](skills/fine-print/SKILL.md) | A risk review of a project. It starts with a thorough infringement scan (licences, copied assets, look-alikes, AI provenance), then checks privacy, terms, store rules and more, and can go on to contracts, trade marks and a pre-launch checklist. It is not legal advice and never claims anything is sue-proof. |
 | 📈 | [`business-advanced`](skills/business-advanced/SKILL.md) | A plain-English walkthrough of the small-business jobs many people are never taught: ABN, GST, BAS, invoices, tax, app store fees, refunds and when to get an accountant, plus an advanced level on companies, cash flow, pricing, grants and hiring. It is not financial or tax advice. |
 | 🏷️ | [`build-naming`](skills/build-naming/SKILL.md) | Keeps the current build under a clean name, renames older standalone copies with date and version, and records a local current-builds registry so agents always open the right copy. Never deletes. |
+| 🛡️ | [`pre-publish-gate`](skills/pre-publish-gate/SKILL.md) | Mandatory check before anything is published publicly (repos, releases, downloads, sites, posts): scans for secrets and credentials, personal or private data, ethical, legal and reputational risks, and confirms the published files match the latest source. Logs every run, and nothing is published unless every check passes. |
 
 The skills are designed to work together but each stands alone.
 
@@ -54,7 +55,7 @@ The skills are designed to work together but each stands alone.
 | :-: | --- | --- |
 | 🎚️ | **Autonomy dial** | Set each skill to `ask`, `suggest` or `act`. On `act` it fixes small things itself, but it never pushes, deletes, sends, spends or publishes without asking. |
 | 🔁 | **Hand-offs** | `brief-writer` → run → `run-reviewer`. On a fail the reviewer writes the follow-up brief itself, capped at 2 rounds, so nothing loops. |
-| 🌱 | **Self-improving** | A lesson seen 3 times becomes a proposed rule for that skill's `SKILL.md`, applied only when you say yes. |
+| 🛡️ | **Pre-publish gate** | `pre-publish-gate` checks anything about to go public (secrets, personal data, ethics and legal risk, freshness) and logs the result. Nothing is published unless every check passes. |
 | 📉 | **Budget-aware token-saver** | Reads a usage snapshot and reads less as you near your limit. If it can't check your usage, it saves tokens the usual way. Your plan limit always applies. |
 | 🧩 | **Self-building launch kit** | `before-after-shots` hands its best pair and the round summary to `social-launch-kit`, which drafts the posts. Never posts. |
 
@@ -72,7 +73,7 @@ See [`CHANGELOG.md`](CHANGELOG.md) for details.
   <a href="https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip"><img src="https://img.shields.io/badge/Download-open--skills--all.zip-f15a24?style=for-the-badge" alt="Download open-skills-all.zip" height="40"></a>
 </p>
 
-1. **Download** [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip). It holds all thirteen skills, the shared example config and the installer.
+1. **Download** [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip). It holds all fourteen skills, the shared example config and the installer.
 2. **Unzip** it.
 3. **Run the installer** for your computer:
 
@@ -112,7 +113,7 @@ first moved to `~/.claude/skills-backups/<name>.bak-<date-time>`, never
 deleted, and your `config.local.yml` is carried over.
 
 Each skill also comes as its own zip (for example `token-saver.zip`), and
-`open-skills-all.zip` holds all thirteen. Every pack includes its own installer.
+`open-skills-all.zip` holds all fourteen. Every pack includes its own installer.
 
 From a copy of this repo, the same installer runs with
 `sh install/install.sh`. To rebuild the zips into `dist-zips/`, run
@@ -137,8 +138,8 @@ Each skill is a folder containing a `SKILL.md`.
 Claude Code picks them up automatically; you can also invoke one by name,
 for example `/lean-coding`.
 
-For `lessons`, choose where your lessons file lives (the skill suggests
-`~/.claude/LESSONS.md`) and edit the path in `SKILL.md` if you want another.
+For `lessons`, choose where your lessons folder lives (the skill suggests
+`~/.claude/lessons/`) and edit the path in `SKILL.md` if you want another.
 
 ## 🧩 Local config
 

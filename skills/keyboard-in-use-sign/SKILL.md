@@ -1,6 +1,6 @@
 ---
 name: keyboard-in-use-sign
-description: Show the on-screen KEYBOARD IN USE sign, with a short what and why, before any real keyboard or mouse automation (XCUITest, CGEvent, AppleScript keystrokes, any HID-style input), and take it down after. Use whenever a run will type, click or move the pointer on the person's Mac.
+description: Show the KEYBOARD IN USE sign (kbsign, with what and why) around any real keyboard, mouse or pointer automation on the person's Mac, and take it down after.
 ---
 
 # Keyboard in use sign
@@ -10,14 +10,8 @@ looks broken. Put the sign up first, so they know a robot is typing, what it is
 doing and why. The sign costs no tokens while it is up: it is held by a flag
 file, not by a chat turn.
 
-## What you need
-The Keyboard Sign app is a separate project and is not included with this
-skill. This skill only documents how to use its `kbsign` command. Install the
-app yourself, then make sure `kbsign` is on the PATH or set `kbsign_bin` below.
-
 ## Config (optional)
-Read `config.local.yml` next to this file if it exists. To make one, copy
-`config.example.yml` to `config.local.yml` and set the keys you need.
+Read `config.local.yml` next to this file if it exists (copy `config.example.yml`).
 - `kbsign_bin`: path to the `kbsign` tool. Default: `kbsign` on the PATH.
 - `flag_file`: flag-file path. Default: the tool's own default, for example
   `~/.cache/kbsign/KEYBOARD-BUSY`.
