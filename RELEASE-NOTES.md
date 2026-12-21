@@ -16,7 +16,7 @@ to use under the MIT licence.
 - `social-launch-kit`: draft launch posts from a round's evidence and README. Drafts only; it never posts.
 - `keyboard-in-use-sign`: shows an on-screen KEYBOARD IN USE sign, with a short what and why, before real keyboard or mouse automation, and takes it down after.
 - `token-lean-overseer`: for the session that directs long runs or background work; targeted reads, compact briefs, one message per milestone, no duplicate polling.
-- `fine-print` (new, renamed from `ultimate-lawyer`): a risk review, starting with an infringement and look-alike scan. Not legal advice.
+- `fine-print` (new): a risk review, starting with an infringement and look-alike scan. Not legal advice.
 - `business-advanced` (new): plain-English small-business basics, then companies, cash flow, pricing, grants and hiring. Not financial or tax advice.
 - `build-naming` (added to this pack): keeps the current build under a clean name, files older standalone copies with date and version, and records a local registry so agents open the right copy. Never deletes. Scans must recurse into company or group subfolders of the apps folder, not only the top level.
 
