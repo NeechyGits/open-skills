@@ -2,14 +2,14 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner.svg" alt="open-skills: fourteen lean, careful skills for AI coding agents. Made by Neech Media." width="100%">
+    <img src="assets/banner.svg" alt="open-skills: sixteen lean, careful skills for AI coding agents. Made by Neech Media." width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2ea44f?style=for-the-badge" alt="Licence: MIT"></a>
   <a href="https://github.com/NeechyGits/open-skills/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-009bd3?style=for-the-badge" alt="Release v1.2.0"></a>
-  <a href="skills"><img src="https://img.shields.io/badge/skills-14-d21f55?style=for-the-badge" alt="14 skills"></a>
+  <a href="skills"><img src="https://img.shields.io/badge/skills-16-d21f55?style=for-the-badge" alt="16 skills"></a>
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-ready-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Works with Claude Code"></a>
   <a href="https://cursor.com"><img src="https://img.shields.io/badge/Cursor-ready-1f2430?style=for-the-badge&logo=cursor&logoColor=white" alt="Works with Cursor"></a>
   <img src="assets/made-in-australia.svg" alt="Made in Australia" height="28">
@@ -46,6 +46,8 @@
 | 📈 | [`business-advanced`](skills/business-advanced/SKILL.md) | A plain-English walkthrough of the small-business jobs many people are never taught: ABN, GST, BAS, invoices, tax, app store fees, refunds and when to get an accountant, plus an advanced level on companies, cash flow, pricing, grants and hiring. It is not financial or tax advice. |
 | 🏷️ | [`build-naming`](skills/build-naming/SKILL.md) | Keeps the current build under a clean name, renames older standalone copies with date and version, and records a local current-builds registry so agents always open the right copy. Never deletes. |
 | 🛡️ | [`pre-publish-gate`](skills/pre-publish-gate/SKILL.md) | Mandatory check before anything is published publicly (repos, releases, downloads, sites, posts): scans for secrets and credentials, personal or private data, ethical, legal and reputational risks, and confirms the published files match the latest source. Logs every run, and nothing is published unless every check passes. |
+| ⏱️ | [`claude-token-budget`](skills/claude-token-budget/SKILL.md) | Token budget rules for every project and every `claude -p` runner: context caps, lessons kept local, trimmed output, an empty MCP config, early auto-compact and a fresh session per round. Never lowers quality, tests or approvals. |
+| 🗺️ | [`code-map`](skills/code-map/SKILL.md) | Builds a local, code-only map of the current repo so a session can find the few files and line ranges a task needs before reading code. Local only, no AI or network; falls back to normal search. |
 
 The skills are designed to work together but each stands alone.
 
@@ -73,7 +75,7 @@ See [`CHANGELOG.md`](CHANGELOG.md) for details.
   <a href="https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip"><img src="https://img.shields.io/badge/Download-open--skills--all.zip-f15a24?style=for-the-badge" alt="Download open-skills-all.zip" height="40"></a>
 </p>
 
-1. **Download** [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip). It holds all fourteen skills, the shared example config and the installer.
+1. **Download** [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip). It holds the fourteen skills released in v1.2.0, the shared example config and the installer. `claude-token-budget` and `code-map` were added after v1.2.0 and are only in this repo for now; install them from a copy of the repo with `sh install/install.sh`.
 2. **Unzip** it.
 3. **Run the installer** for your computer:
 

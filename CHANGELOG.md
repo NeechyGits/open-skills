@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased (22 December 2026)
+
+Two token-saving skills added from the live Claude skills folder, bringing the
+repo to sixteen skills. They are on `main` only; the v1.2.0 release zips still
+hold the fourteen skills of that release.
+- `claude-token-budget`: token budget rules for every project and every
+  `claude -p` runner: context caps, lessons kept local, trimmed output, an empty
+  MCP config, early auto-compact and a fresh session per round.
+- `code-map`: a local, code-only map of the current repo, to find the few files
+  and line ranges a task needs before reading code. Local only; falls back to
+  normal search.
+Both are worded for public use: local folder paths and personal references from
+the private copies are replaced with general wording, and the rules are the same.
+
 ## v1.2.0 (December 2026)
 
 Thirteen skills, and the original ten can now work together on their own.

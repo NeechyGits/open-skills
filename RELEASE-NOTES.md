@@ -1,3 +1,11 @@
+# Unreleased on main (22 December 2026)
+
+`main` now has sixteen skills. `claude-token-budget` (token budget rules for
+every project and every `claude -p` runner) and `code-map` (a local, code-only
+map that finds the few files and line ranges a task needs) were added. The
+v1.2.0 release below and its download zips are unchanged and hold fourteen
+skills; install the two new ones from a copy of this repo.
+
 # Open Skills v1.2.0
 
 Fourteen [Claude Code](https://claude.com/claude-code) skills for lean, careful
