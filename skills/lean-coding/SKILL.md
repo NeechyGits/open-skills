@@ -3,7 +3,7 @@ name: lean-coding
 description: Coding hygiene that cuts wasted tokens without lowering quality: find then ranged-read, trimmed test output, focused tests, feature guard.
 ---
 # Lean coding
-- Find with grep -n/glob, read only the line range. Over ~200 lines: never read in full. code-map skill handles navigation.
+- Find with grep -n/glob, read only the line range. Over ~200 lines: never read in full. code-map skill handles navigation: query it first when the code location is unknown.
 - Don't re-read files in context or files you just edited; don't repeat searches.
 - Small targeted edits, not full-file rewrites. Batch independent calls. Subagents only to save main context.
 - Build/test: compile first; pipe output through tail -40 or grep for errors. Read the failing assertion, not the log.

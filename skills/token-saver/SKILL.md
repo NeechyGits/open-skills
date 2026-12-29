@@ -11,7 +11,9 @@ Context is re-read on every call, so a big read costs every later turn. Keep qua
 - Screenshots only for the required S/M/L viewer-eye check. No terminal screenshots, no raw logs as images.
 - Batch independent calls. Notes 1 line; summaries 5 lines.
 - Subagents only for bulky searches, and none if one already owns the task. No polling; one scheduled check max.
-- Long work: finish a focused chunk, write a short handoff note file, and end so the next run starts fresh. Don't grow one session forever.
+- Long work: work through several items per session; near ~90k context, write a short handoff note file and restart fresh. Auto-compact is only a backup, set above the restart point. Don't grow one session forever, and don't restart after every item.
+- Long command output and file reads: keep per-session hard limits (BASH_MAX_OUTPUT_LENGTH, CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS, bashOutputMaxChars) so one big output can't fill the context; failures must stay visible.
+- To-do lists: move finished [x] items to an archive file (never delete) and grep for the next open items.
 - Lessons: read only lessons/DIGEST.md; see /lessons.
 - Budget: if a usage snapshot exists (usage_files in open-skills.local.yml, else ~/.neech-usage/*.json), 60-85% = ranges under 80 lines and no new helpers; over 85% = finish current task only. Never read credential files. Never skip tests or approvals.
 Autonomy: autonomy.token-saver else default; missing = ask. Never push, delete, send, spend or publish unasked.

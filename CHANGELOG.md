@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased (29 December 2026)
+
+Token-saving guidance aligned with long-running sessions:
+- `claude-token-budget`, `token-saver`: sessions work through several items
+  before a clean restart near ~90k context; auto-compact is only a backup, set
+  above the restart point. Adds per-session hard limits on long command output
+  and file reads, and moving finished to-do items to an archive file.
+- `lean-coding`: query the code map first when the code location is unknown.
+
 ## Unreleased (22 December 2026)
 
 Two token-saving skills added from the live Claude skills folder, bringing the
