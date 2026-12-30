@@ -1,0 +1,7 @@
+# Copy to config.local.yml and edit. Both keys are optional.
+
+# Path to the kbsign tool. Leave out if `kbsign` is on the PATH.
+# kbsign_bin: /usr/local/bin/kbsign
+
+# Flag file that holds the sign up. Leave out to use the default.
+# flag_file: ~/.cache/kbsign/KEYBOARD-BUSY

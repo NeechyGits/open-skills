@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.4.0 (30 December 2026)
+
+- Codex versions of all sixteen skills, in `codex/`. `codex-token-budget`
+  replaces `claude-token-budget`; Claude-specific paths, commands and token
+  settings are replaced with Codex equivalents.
+- Codex packs for macOS, Windows and Linux, a script-free Codex pack, and a
+  Codex pack with every installer. They install into `~/.agents/skills`.
+- The Claude Code and Cursor packs from v1.3.0 are unchanged.
+
 ## v1.3.0 (30 December 2026)
 
 - Separate packs for macOS, Windows and Linux, each with all sixteen skills and

@@ -1,3 +1,50 @@
+# Open Skills v1.4.0
+
+Sixteen skills for lean, careful coding sessions, for Claude Code and Cursor,
+plus the same sixteen adapted for OpenAI Codex. Free to use under the MIT
+licence. Made by Neech Media.
+
+## New in v1.4.0
+
+- **Codex versions of all sixteen skills**, in the `codex/` folder.
+  `codex-token-budget` replaces `claude-token-budget`. Claude-specific paths,
+  commands and token advice are replaced with Codex equivalents: `codex exec`
+  instead of `claude -p`, `AGENTS.md` instead of `CLAUDE.md`,
+  `tool_output_token_limit` for long tool output, and
+  `model_auto_compact_token_limit` for automatic compaction.
+- **Codex packs** for each system: `codex-skills-macos.zip`,
+  `codex-skills-windows.zip`, `codex-skills-linux.zip`, the script-free
+  `codex-skills-no-scripts.zip`, and `codex-skills-all.zip` with every installer.
+  They install into `~/.agents/skills`, the user-level folder in OpenAI's docs.
+- **Where the Codex skills work:** Codex CLI, the Codex IDE extension and the
+  ChatGPT desktop app. ChatGPT on the web and mobile only uses skills that come
+  inside a plugin, so these folders are not for ChatGPT web.
+- The Claude Code and Cursor packs are the same as in v1.3.0 and are attached
+  again so this release is complete on its own.
+
+## Install
+
+- **Claude Code or Cursor:** download `open-skills-macos.zip`,
+  `open-skills-windows.zip` or `open-skills-linux.zip`, unzip, and run the
+  installer for your system (`Install.command`, `Install.cmd` or `sh install.sh`).
+- **Codex:** download `codex-skills-macos.zip`, `codex-skills-windows.zip` or
+  `codex-skills-linux.zip` and do the same. The skills go into `~/.agents/skills`.
+- **No scripts:** use `open-skills-no-scripts.zip` or
+  `codex-skills-no-scripts.zip` and copy the folders by hand as `INSTALL.txt`
+  describes.
+
+## Release assets
+
+- Claude Code / Cursor: `open-skills-macos.zip`, `open-skills-windows.zip`,
+  `open-skills-linux.zip`, `open-skills-no-scripts.zip`, `open-skills-all.zip`,
+  and one zip per skill (sixteen).
+- Codex: `codex-skills-macos.zip`, `codex-skills-windows.zip`,
+  `codex-skills-linux.zip`, `codex-skills-no-scripts.zip`, `codex-skills-all.zip`.
+
+Older releases stay available unchanged.
+
+Made by Neech Media. MIT licence.
+
 # Open Skills v1.3.0
 
 Sixteen [Claude Code](https://claude.com/claude-code) skills for lean, careful

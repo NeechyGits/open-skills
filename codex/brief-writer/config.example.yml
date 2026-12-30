@@ -1,0 +1,8 @@
+# Copy to config.local.yml (git-ignored) and edit. All keys optional.
+# default_skills: [token-saver, lean-coding, lessons]
+# protected:
+#   - ~/path/to/other-repo
+#   - port 5173
+#   - any process you did not start
+# evidence_root: evidence        # per-round folder goes under this
+# ready_prefix: READY-FOR-REVIEW # file becomes READY-FOR-REVIEW-<round>.md

@@ -9,6 +9,7 @@ Packs:
   open-skills-all.zip         all skills + every installer (universal)
   <skill>.zip                 one skill + every installer
 Each pack holds INSTALL.txt, the shared example config and LICENSE.
+Also builds the Codex packs (codex-skills-*.zip) from codex/ and install/codex/.
 Usage: python3 scripts/build-zips.py   (standard library only, no network)
 """
 import os
@@ -231,5 +232,198 @@ def main():
     print(f"{len(skills)} skills: {', '.join(skills)}")
 
 
+# ---------------------------------------------------------------------------
+# Codex packs (v1.4.0). Sources: codex/ (skills) and install/codex/ (installers).
+# Same layout as the Claude/Cursor packs, but they install into ~/.agents/skills.
+
+CODEX_INSTALLERS = {
+    "macos": ["install/codex/Install.command", "install/codex/install.sh"],
+    "linux": ["install/codex/install.sh"],
+    "windows": ["install/codex/Install.cmd", "install/codex/install.ps1"],
+    "all": ["install/codex/Install.command", "install/codex/install.sh", "install/codex/Install.cmd", "install/codex/install.ps1"],
+    "none": [],
+}
+
+CODEX_MANUAL = """Install by hand (no scripts)
+----------------------------
+Each skill is a folder with a SKILL.md inside. Copy the skill folders you want
+into your Codex skills folder. Create the skills folder first if it does not
+exist.
+
+  macOS / Linux, in a terminal, from this folder:
+    mkdir -p ~/.agents/skills
+    cp -R skills/* ~/.agents/skills/          (all skills)
+    cp -R skills/token-saver ~/.agents/skills/   (one skill)
+
+  Windows, in PowerShell, from this folder:
+    New-Item -ItemType Directory -Force "$HOME\\.agents\\skills" | Out-Null
+    Copy-Item -Recurse skills\\* "$HOME\\.agents\\skills\\"          (all skills)
+    Copy-Item -Recurse skills\\token-saver "$HOME\\.agents\\skills\\"   (one skill)
+
+  Windows, in File Explorer: open %USERPROFILE% in the address bar, make a
+  folder named .agents with a folder named skills inside it, and drag the
+  skill folders in.
+
+For one project only, use that project's .agents/skills folder instead.
+"""
+
+CODEX_WHAT = """What installing does
+--------------------
+- Copies the skill(s) into ~/.agents/skills (Codex, user-level), the current
+  project's .agents/skills, both, or a folder you choose.
+- If a skill with the same name is already there, it is first moved to
+  <skills folder>-backups/<name>.bak-<date-time>. Nothing is deleted, and a
+  config.local.yml you had is carried over.
+- Safe to run again.
+
+Afterwards, Codex picks up new skills automatically. If one does not appear,
+restart Codex. Mention a skill with $ and its name, for example $token-saver.
+
+Where these work
+----------------
+Standalone skills work in Codex CLI, the Codex IDE extension and the ChatGPT
+desktop app. ChatGPT on the web and mobile only uses skills that come inside a
+plugin, so these folders are not for ChatGPT web.
+
+Platform notes
+--------------
+- keyboard-in-use-sign is for macOS only (it needs the Mac Keyboard Sign app).
+  On Windows or Linux it is skipped.
+- code-map needs Python 3 and a local Graphify install; without Graphify it
+  says so and normal search is used instead.
+
+Made by Neech Media. MIT licence (see LICENSE).
+"""
+
+CODEX_MAC = """Mac
+---
+1. Unzip the pack (double-click the zip).
+2. Open the unzipped folder and double-click Install.command.
+3. Answer the two questions, or press Return to accept the defaults.
+
+If macOS Gatekeeper blocks it ("cannot be opened", "unidentified developer"):
+right-click Install.command, choose Open, then Open again.
+On newer macOS, if there is no Open button: System Settings > Privacy &
+Security, scroll down and click Open Anyway. Or use the terminal line below,
+which Gatekeeper does not block.
+
+    sh install.sh          asks what to install and where
+    sh install.sh --yes    installs everything into ~/.agents/skills, no questions
+"""
+
+CODEX_LINUX = """Linux
+-----
+1. Unzip the pack, for example:  unzip codex-skills-linux.zip
+2. In a terminal, go into the unzipped folder and run:
+
+    sh install.sh          asks what to install and where
+    sh install.sh --yes    installs everything into ~/.agents/skills, no questions
+
+If the file manager says install.sh is not executable, that does not matter:
+"sh install.sh" runs it either way.
+"""
+
+CODEX_WINDOWS = """Windows
+-------
+1. Unzip the pack (right-click the zip, Extract All).
+2. Open the unzipped folder and double-click Install.cmd.
+   Or right-click install.ps1 and choose Run with PowerShell.
+   Or, in PowerShell, in the unzipped folder:
+
+    powershell -ExecutionPolicy Bypass -File install.ps1
+
+3. Answer the two questions, or press Enter to accept the defaults.
+
+If Windows says the file came from the internet and asks before running it,
+choose to run it. The installer needs no admin rights and no network.
+To install everything without questions:
+
+    powershell -ExecutionPolicy Bypass -File install.ps1 -Yes
+"""
+
+
+def codex_install_txt(kind):
+    labels = {"macos": "macOS", "linux": "Linux", "windows": "Windows",
+              "all": "macOS, Linux and Windows", "none": "no scripts"}
+    title = f"Open Skills for Codex - how to install ({labels[kind]})"
+    out = title + "\n" + "=" * len(title) + "\n\n"
+    out += ("These are skills for OpenAI Codex (and the ChatGPT desktop app). Installing\n"
+            "copies the skill folder(s) from this pack into your Codex skills folder.\n"
+            "No admin rights, no network.\n\n")
+    if kind == "macos":
+        out += CODEX_MAC
+    elif kind == "linux":
+        out += CODEX_LINUX
+    elif kind == "windows":
+        out += CODEX_WINDOWS
+    elif kind == "all":
+        out += CODEX_MAC + "\n" + CODEX_LINUX + "\n" + CODEX_WINDOWS
+    else:
+        out += ("This pack has no installer scripts, so it can be sent by email services\n"
+                "that block scripts. Install by copying the folders, as below.\n\n")
+    out += "\n" + CODEX_MANUAL + "\n" + CODEX_WHAT
+    return out
+
+
+def codex_skill_files(skill):
+    base = ROOT / "codex" / skill
+    return [f for f in sorted(base.rglob("*")) if f.is_file() and f.name not in SKIP]
+
+
+def codex_pack(zip_name, top, kind, skills, sub="skills/"):
+    crlf = kind == "windows"
+    tmp = OUT / (zip_name + ".tmp")
+    with zipfile.ZipFile(tmp, "w") as zf:
+        for rel in CODEX_INSTALLERS[kind]:
+            src = ROOT / rel
+            add_bytes(zf, f"{top}/{src.name}", src.read_bytes(), src.name in EXECUTABLE, crlf)
+        add_bytes(zf, f"{top}/INSTALL.txt", codex_install_txt(kind).encode(), False, crlf)
+        for rel in COMMON:
+            src = ROOT / rel
+            if src.name == "open-skills.example.yml":
+                src = ROOT / "install/codex/open-skills.example.yml"
+            add_bytes(zf, f"{top}/{src.name}", src.read_bytes(), False, crlf)
+        for skill in skills:
+            for f in codex_skill_files(skill):
+                arc = f"{top}/{sub}{f.relative_to(ROOT / 'codex').as_posix()}"
+                add_bytes(zf, arc, f.read_bytes(), False, crlf)
+    os.replace(tmp, OUT / zip_name)
+
+    with zipfile.ZipFile(OUT / zip_name) as zf:
+        names = zf.namelist()
+        modes = {i.filename: i.external_attr >> 16 for i in zf.infolist()}
+        bad = zf.testzip()
+    wanted = [f"{top}/{Path(r).name}" for r in CODEX_INSTALLERS[kind] + COMMON] + [f"{top}/INSTALL.txt"]
+    wanted += [f"{top}/{sub}{s}/SKILL.md" for s in skills]
+    problems = []
+    missing = [n for n in wanted if n not in names]
+    if bad: problems.append(f"corrupt member {bad}")
+    if missing: problems.append(f"missing {missing}")
+    not_exec = [n for n in names if Path(n).name in EXECUTABLE and not modes[n] & 0o111]
+    if not_exec: problems.append(f"not executable {not_exec}")
+    scripts = [n for n in names if Path(n).suffix.lower() in {".sh", ".ps1", ".cmd", ".command", ".bat"}
+               and not n.startswith(f"{top}/skills/")]
+    if kind == "none" and scripts: problems.append(f"scripts in script-free pack {scripts}")
+    junk = [n for n in names if Path(n).name in {".DS_Store", "config.local.yml"} or "__MACOSX" in n]
+    if junk: problems.append(f"junk {junk}")
+    claude = []
+    if problems:
+        sys.exit(f"{zip_name}: " + "; ".join(problems))
+    print(f"built dist-zips/{zip_name}  {(OUT / zip_name).stat().st_size} bytes, {len(names)} files")
+
+
+def codex_main():
+    skills = sorted(p.parent.name for p in (ROOT / "codex").glob("*/SKILL.md"))
+    if not skills:
+        sys.exit("no Codex skills found under codex/")
+    codex_pack("codex-skills-macos.zip", "codex-skills-macos", "macos", skills)
+    codex_pack("codex-skills-linux.zip", "codex-skills-linux", "linux", skills)
+    codex_pack("codex-skills-windows.zip", "codex-skills-windows", "windows", skills)
+    codex_pack("codex-skills-no-scripts.zip", "codex-skills-no-scripts", "none", skills)
+    codex_pack("codex-skills-all.zip", "codex-skills-all", "all", skills)
+    print(f"{len(skills)} Codex skills: {', '.join(skills)}")
+
+
 if __name__ == "__main__":
     main()
+    codex_main()

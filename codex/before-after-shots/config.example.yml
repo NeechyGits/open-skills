@@ -1,0 +1,6 @@
+# Copy to config.local.yml (git-ignored) and edit. All keys optional.
+# evidence_root: evidence
+# social_dir: evidence/social
+# sizes:
+#   - 1440x900    # desktop
+#   - 390x844     # phone
