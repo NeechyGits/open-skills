@@ -37,14 +37,28 @@ def real(p):
 
 
 def inside(child, parent):
-    return child == parent or child.startswith(parent.rstrip("/") + "/")
+    # Works with "/" on macOS/Linux and "\\" on Windows (and ignores case on Windows).
+    child, parent = os.path.normcase(child), os.path.normcase(parent)
+    try:
+        return os.path.commonpath([child, parent]) == parent
+    except ValueError:  # different drives on Windows
+        return False
+
+
+def rel_posix(path, root):
+    # Store paths with "/" on every OS, so maps and Graphify output use the same names.
+    return os.path.relpath(path, root).replace(os.sep, "/")
 
 
 def check_root(root):
     r = real(root); home = real("~")
     if not os.path.isdir(r): die(2, f"not a folder: {root}")
-    if r == "/" or inside(home, r): die(2, "refused: choose one project folder, not your home folder or a folder above it")
-    for sysdir in ("/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/etc", "/Volumes"):
+    if os.path.dirname(r) == r or inside(home, r): die(2, "refused: choose one project folder, not your home folder or a folder above it")
+    sysdirs = ["/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/private/etc", "/Volumes"]
+    if os.name == "nt":
+        sysdirs = [os.environ.get(k) for k in ("SystemRoot", "ProgramFiles", "ProgramFiles(x86)", "ProgramData")]
+        sysdirs = [os.path.realpath(d) for d in sysdirs if d]
+    for sysdir in sysdirs:
         if inside(r, sysdir) and not inside(r, home): die(2, f"refused: {r} is a system folder")
     for private in ("Library/Keychains", "Library/Mail", "Library/Messages", "Library/Mobile Documents", ".ssh", ".gnupg", "Pictures", "Movies", "Music"):
         if inside(r, os.path.join(home, private)): die(2, f"refused: {r} is private user data, not a code project")
@@ -62,7 +76,7 @@ def select(root, only=(), exclude=()):
     def skip(reason, rel):
         omitted[reason] = omitted.get(reason, 0) + 1; ex = examples.setdefault(reason, [])
         if len(ex) < 5: ex.append(rel)
-    starts = [os.path.join(root, o.strip("/")) for o in only] or [root]
+    starts = [os.path.join(root, o.strip("/\\")) for o in only] or [root]
     for s in starts:
         rs = real(s)
         if not inside(rs, root) or not os.path.isdir(rs) or os.path.islink(s): die(2, f"--only {s} is not a real folder inside the project")
@@ -71,7 +85,7 @@ def select(root, only=(), exclude=()):
         for dp, dns, fns in os.walk(start, followlinks=False):
             keep = []
             for d in sorted(dns):
-                rel = os.path.relpath(os.path.join(dp, d), root)
+                rel = rel_posix(os.path.join(dp, d), root)
                 if d.startswith("."): skip("hidden", rel + "/")
                 elif os.path.islink(os.path.join(dp, d)): skip("link", rel + "/")
                 elif d.lower() in SKIP_DIRS or SKIP_DIR_RX.match(d): skip("not product code (tests, fixtures, docs, state, vendor, build…)", rel + "/")
@@ -79,7 +93,7 @@ def select(root, only=(), exclude=()):
                 else: keep.append(d)
             dns[:] = keep
             for fn in sorted(fns):
-                fp = os.path.join(dp, fn); rel = os.path.relpath(fp, root)
+                fp = os.path.join(dp, fn); rel = rel_posix(fp, root)
                 if fn.startswith("."): skip("hidden", rel); continue
                 if os.path.islink(fp): skip("link", rel); continue
                 if not CODE_EXT.search(fn): skip("not a code file", rel); continue
@@ -97,12 +111,14 @@ def select(root, only=(), exclude=()):
 
 def find_graphify(explicit):
     for c in [explicit, os.environ.get("GRAPHIFY_BIN"), shutil.which("graphify")]:
-        if c and os.path.isfile(c) and os.access(c, os.X_OK): return c
+        # Windows has no executable bit; being found on PATH is enough there.
+        if c and os.path.isfile(c) and (os.name == "nt" or os.access(c, os.X_OK)): return c
     return None
 
 
 def clean_env():
-    keep = {k: os.environ[k] for k in ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "USER") if k in os.environ}
+    keep = {k: os.environ[k] for k in ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "USER",
+                                       "USERPROFILE", "SYSTEMROOT", "SYSTEMDRIVE", "PATHEXT", "COMSPEC", "TEMP", "TMP") if k in os.environ}
     keep.update(GRAPHIFY_BACKEND="none", GRAPHIFY_QUERY_LOG_DISABLE="1", NO_COLOR="1")
     return keep  # no *_API_KEY / provider variables reach Graphify
 

@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Build the shareable zips into dist-zips/: one per skill plus open-skills-all.zip.
+"""Build the shareable zips into dist-zips/.
 
-Each zip holds the skill folder(s), the installers, INSTALL.txt and LICENSE.
+Packs:
+  open-skills-macos.zip       all skills + Mac installers (Install.command, install.sh)
+  open-skills-linux.zip       all skills + Linux installer (install.sh)
+  open-skills-windows.zip     all skills + Windows installers (Install.cmd, install.ps1), CRLF text
+  open-skills-no-scripts.zip  all skills, no installer scripts (for email that blocks scripts)
+  open-skills-all.zip         all skills + every installer (universal)
+  <skill>.zip                 one skill + every installer
+Each pack holds INSTALL.txt, the shared example config and LICENSE.
 Usage: python3 scripts/build-zips.py   (standard library only, no network)
 """
 import os
@@ -11,59 +18,217 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist-zips"
-EXTRAS = ["install/Install.command", "install/install.sh", "install/install.ps1",
-          "install/INSTALL.txt", "install/open-skills.example.yml", "LICENSE"]
-EXECUTABLE = {"Install.command", "install.sh"}
 SKIP = {"config.local.yml", ".DS_Store"}  # personal config never ships
+EXECUTABLE = {"Install.command", "install.sh"}
+TEXT = {".txt", ".md", ".yml", ".ps1", ".cmd", ".sh", ".command", ".py"}
+STAMP = (2026, 12, 30, 0, 0, 0)  # fixed, so a rebuild gives identical zips
+
+INSTALLERS = {
+    "macos": ["install/Install.command", "install/install.sh"],
+    "linux": ["install/install.sh"],
+    "windows": ["install/Install.cmd", "install/install.ps1"],
+    "all": ["install/Install.command", "install/install.sh", "install/Install.cmd", "install/install.ps1"],
+    "none": [],
+}
+COMMON = ["install/open-skills.example.yml", "LICENSE"]
+
+MANUAL = """Install by hand (no scripts)
+----------------------------
+Each skill is a folder with a SKILL.md inside. Copy the skill folders you want
+into your skills folder. Create the skills folder first if it does not exist.
+
+  macOS / Linux, in a terminal, from this folder:
+    mkdir -p ~/.claude/skills
+    cp -R skills/* ~/.claude/skills/          (all skills)
+    cp -R skills/token-saver ~/.claude/skills/   (one skill)
+
+  Windows, in PowerShell, from this folder:
+    New-Item -ItemType Directory -Force "$HOME\\.claude\\skills" | Out-Null
+    Copy-Item -Recurse skills\\* "$HOME\\.claude\\skills\\"          (all skills)
+    Copy-Item -Recurse skills\\token-saver "$HOME\\.claude\\skills\\"   (one skill)
+
+  Windows, in File Explorer: open %USERPROFILE%\\.claude in the address bar,
+  make a folder named skills inside it, and drag the skill folders in.
+
+  Or unzip this pack and drag the skill folders straight into the skills folder.
+
+For Cursor, use ~/.cursor/skills instead. For one project only, use that
+project's .claude/skills folder.
+"""
+
+WHAT = """What installing does
+--------------------
+- Copies the skill(s) into ~/.claude/skills (Claude Code), ~/.cursor/skills
+  (Cursor), both, or a folder you choose.
+- If a skill with the same name is already there, it is first moved to
+  <skills folder>-backups/<name>.bak-<date-time>. Nothing is deleted, and a
+  config.local.yml you had is carried over.
+- Safe to run again.
+
+Afterwards, start a new Claude Code session and type / followed by the skill
+name, for example /token-saver.
+
+Platform notes
+--------------
+- keyboard-in-use-sign is for macOS only (it needs the Mac Keyboard Sign app).
+  On Windows or Linux it is skipped.
+- code-map needs Python 3 and a local Graphify install; without Graphify it
+  says so and normal search is used instead.
+
+Made by Neech Media. MIT licence (see LICENSE).
+"""
+
+MAC = """Mac
+---
+1. Unzip the pack (double-click the zip).
+2. Open the unzipped folder and double-click Install.command.
+3. Answer the two questions, or press Return to accept the defaults.
+
+If macOS Gatekeeper blocks it ("cannot be opened", "unidentified developer"):
+right-click Install.command, choose Open, then Open again.
+On newer macOS, if there is no Open button: System Settings > Privacy &
+Security, scroll down and click Open Anyway. Or use the terminal line below,
+which Gatekeeper does not block.
+
+    sh install.sh          asks what to install and where
+    sh install.sh --yes    installs everything into ~/.claude/skills, no questions
+"""
+
+LINUX = """Linux
+-----
+1. Unzip the pack, for example:  unzip open-skills-linux.zip
+2. In a terminal, go into the unzipped folder and run:
+
+    sh install.sh          asks what to install and where
+    sh install.sh --yes    installs everything into ~/.claude/skills, no questions
+
+If the file manager says install.sh is not executable, that does not matter:
+"sh install.sh" runs it either way.
+"""
+
+WINDOWS = """Windows
+-------
+1. Unzip the pack (right-click the zip, Extract All).
+2. Open the unzipped folder and double-click Install.cmd.
+   Or right-click install.ps1 and choose Run with PowerShell.
+   Or, in PowerShell, in the unzipped folder:
+
+    powershell -ExecutionPolicy Bypass -File install.ps1
+
+3. Answer the two questions, or press Enter to accept the defaults.
+
+If Windows says the file came from the internet and asks before running it,
+choose to run it. The installer needs no admin rights and no network.
+To install everything without questions:
+
+    powershell -ExecutionPolicy Bypass -File install.ps1 -Yes
+"""
+
+HEAD = """Open Skills - how to install ({label})
+{underline}
+
+These are skills for Claude Code. Installing copies the skill folder(s) from
+this pack into your skills folder. No admin rights, no network.
+
+"""
 
 
-def add(zf, src, arcname):
-    info = zipfile.ZipInfo.from_file(src, arcname)
+def install_txt(kind):
+    labels = {"macos": "macOS", "linux": "Linux", "windows": "Windows",
+              "all": "macOS, Linux and Windows", "none": "no scripts"}
+    label = labels[kind]
+    title = f"Open Skills - how to install ({label})"
+    out = title + "\n" + "=" * len(title) + "\n\n"
+    out += ("These are skills for Claude Code. Installing copies the skill folder(s) from\n"
+            "this pack into your skills folder. No admin rights, no network.\n\n")
+    if kind == "macos":
+        out += MAC
+    elif kind == "linux":
+        out += LINUX
+    elif kind == "windows":
+        out += WINDOWS
+    elif kind == "all":
+        out += MAC + "\n" + LINUX + "\n" + WINDOWS
+    else:
+        out += ("This pack has no installer scripts, so it can be sent by email services\n"
+                "that block scripts. Install by copying the folders, as below.\n\n")
+    out += "\n" + MANUAL + "\n" + WHAT
+    return out
+
+
+def to_crlf(data):
+    return data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+
+
+def add_bytes(zf, arcname, data, executable=False, crlf=False):
+    if crlf and Path(arcname).suffix.lower() in TEXT:
+        data = to_crlf(data)
+    info = zipfile.ZipInfo(arcname, date_time=STAMP)
     info.create_system = 3  # Unix, so the executable bit survives unzip (even if built on Windows)
-    info.external_attr = (0o100755 if src.name in EXECUTABLE else 0o100644) << 16
+    info.external_attr = (0o100755 if executable else 0o100644) << 16
     info.compress_type = zipfile.ZIP_DEFLATED
-    zf.writestr(info, src.read_bytes())
+    zf.writestr(info, data)
 
 
-def pack(zip_name, top, sub, skills):
+def skill_files(skill):
+    base = ROOT / "skills" / skill
+    return [f for f in sorted(base.rglob("*")) if f.is_file() and f.name not in SKIP]
+
+
+def pack(zip_name, top, kind, skills, sub="skills/"):
+    crlf = kind == "windows"
     tmp = OUT / (zip_name + ".tmp")
     with zipfile.ZipFile(tmp, "w") as zf:
-        for rel in EXTRAS:
-            add(zf, ROOT / rel, f"{top}/{Path(rel).name}")
+        for rel in INSTALLERS[kind]:
+            src = ROOT / rel
+            add_bytes(zf, f"{top}/{src.name}", src.read_bytes(), src.name in EXECUTABLE, crlf)
+        add_bytes(zf, f"{top}/INSTALL.txt", install_txt(kind).encode(), False, crlf)
+        for rel in COMMON:
+            src = ROOT / rel
+            add_bytes(zf, f"{top}/{src.name}", src.read_bytes(), False, crlf)
         for skill in skills:
-            for f in sorted((ROOT / "skills" / skill).rglob("*")):
-                if f.is_file() and f.name not in SKIP:
-                    add(zf, f, f"{top}/{sub}{f.relative_to(ROOT / 'skills').as_posix()}")
-    os.replace(tmp, OUT / zip_name)  # replaces an older zip in place
+            for f in skill_files(skill):
+                arc = f"{top}/{sub}{f.relative_to(ROOT / 'skills').as_posix()}"
+                add_bytes(zf, arc, f.read_bytes(), False, crlf)
+    os.replace(tmp, OUT / zip_name)
 
-    # Read it back: everything required is there and the installers are executable.
     with zipfile.ZipFile(OUT / zip_name) as zf:
+        names = zf.namelist()
         modes = {i.filename: i.external_attr >> 16 for i in zf.infolist()}
-    wanted = [f"{top}/{Path(rel).name}" for rel in EXTRAS]
-    wanted += [f"{top}/{sub}{skill}/SKILL.md" for skill in skills]
-    missing = [name for name in wanted if name not in modes]
-    not_exec = [n for n in EXECUTABLE if not modes.get(f"{top}/{n}", 0) & 0o111]
-    if missing or not_exec:
-        sys.exit(f"{zip_name}: missing {missing}, not executable {not_exec}")
-    print(f"built dist-zips/{zip_name}  {(OUT / zip_name).stat().st_size} bytes, {len(modes)} files")
-
-
-# Skills still to be released: own zip only, not in open-skills-all.zip. Empty since v1.2.
-V12_COMING = frozenset()
+        bad = zf.testzip()
+    wanted = [f"{top}/{Path(r).name}" for r in INSTALLERS[kind] + COMMON] + [f"{top}/INSTALL.txt"]
+    wanted += [f"{top}/{sub}{s}/SKILL.md" for s in skills]
+    missing = [n for n in wanted if n not in names]
+    not_exec = [n for n in names if Path(n).name in EXECUTABLE and not modes[n] & 0o111]
+    scripts = [n for n in names if Path(n).suffix.lower() in {".sh", ".ps1", ".cmd", ".command", ".bat"}
+               and not n.startswith(f"{top}/skills/")]
+    junk = [n for n in names if Path(n).name in {".DS_Store", "config.local.yml"} or "__MACOSX" in n]
+    problems = []
+    if bad: problems.append(f"corrupt member {bad}")
+    if missing: problems.append(f"missing {missing}")
+    if not_exec: problems.append(f"not executable {not_exec}")
+    if kind == "none" and scripts: problems.append(f"scripts in script-free pack {scripts}")
+    if junk: problems.append(f"junk {junk}")
+    if problems:
+        sys.exit(f"{zip_name}: " + "; ".join(problems))
+    print(f"built dist-zips/{zip_name}  {(OUT / zip_name).stat().st_size} bytes, {len(names)} files")
 
 
 def main():
     skills = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
     if not skills:
         sys.exit("no skills found under skills/")
-    released = [s for s in skills if s not in V12_COMING]
-    coming = [s for s in skills if s in V12_COMING]
     OUT.mkdir(exist_ok=True)
+    for old in OUT.glob("*.zip"):
+        old.unlink()
+    pack("open-skills-macos.zip", "open-skills-macos", "macos", skills)
+    pack("open-skills-linux.zip", "open-skills-linux", "linux", skills)
+    pack("open-skills-windows.zip", "open-skills-windows", "windows", skills)
+    pack("open-skills-no-scripts.zip", "open-skills-no-scripts", "none", skills)
+    pack("open-skills-all.zip", "open-skills-all", "all", skills)
     for skill in skills:
-        pack(f"{skill}.zip", f"open-skills-{skill}", "", [skill])
-    pack("open-skills-all.zip", "open-skills-all", "skills/", released)
-    if coming:
-        print(f"v1.2 (coming), packed individually, not in open-skills-all.zip: {', '.join(coming)}")
+        pack(f"{skill}.zip", f"open-skills-{skill}", "all", [skill], sub="")
+    print(f"{len(skills)} skills: {', '.join(skills)}")
 
 
 if __name__ == "__main__":

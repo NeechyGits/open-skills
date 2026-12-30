@@ -1,5 +1,5 @@
-Open Skills - how to install
-============================
+Open Skills - how to install (macOS, Linux and Windows)
+=======================================================
 
 These are skills for Claude Code. Installing copies the skill folder(s) from
 this pack into your skills folder. No admin rights, no network.
@@ -16,22 +16,62 @@ On newer macOS, if there is no Open button: System Settings > Privacy &
 Security, scroll down and click Open Anyway. Or use the terminal line below,
 which Gatekeeper does not block.
 
-Mac or Linux, from a terminal
------------------------------
-In the unzipped folder:
+    sh install.sh          asks what to install and where
+    sh install.sh --yes    installs everything into ~/.claude/skills, no questions
+
+Linux
+-----
+1. Unzip the pack, for example:  unzip open-skills-linux.zip
+2. In a terminal, go into the unzipped folder and run:
 
     sh install.sh          asks what to install and where
     sh install.sh --yes    installs everything into ~/.claude/skills, no questions
 
+If the file manager says install.sh is not executable, that does not matter:
+"sh install.sh" runs it either way.
+
 Windows
 -------
-Unzip, then right-click install.ps1 and choose Run with PowerShell.
-Or, in PowerShell, in the unzipped folder:
+1. Unzip the pack (right-click the zip, Extract All).
+2. Open the unzipped folder and double-click Install.cmd.
+   Or right-click install.ps1 and choose Run with PowerShell.
+   Or, in PowerShell, in the unzipped folder:
 
     powershell -ExecutionPolicy Bypass -File install.ps1
 
-What the installer does
------------------------
+3. Answer the two questions, or press Enter to accept the defaults.
+
+If Windows says the file came from the internet and asks before running it,
+choose to run it. The installer needs no admin rights and no network.
+To install everything without questions:
+
+    powershell -ExecutionPolicy Bypass -File install.ps1 -Yes
+
+Install by hand (no scripts)
+----------------------------
+Each skill is a folder with a SKILL.md inside. Copy the skill folders you want
+into your skills folder. Create the skills folder first if it does not exist.
+
+  macOS / Linux, in a terminal, from this folder:
+    mkdir -p ~/.claude/skills
+    cp -R skills/* ~/.claude/skills/          (all skills)
+    cp -R skills/token-saver ~/.claude/skills/   (one skill)
+
+  Windows, in PowerShell, from this folder:
+    New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+    Copy-Item -Recurse skills\* "$HOME\.claude\skills\"          (all skills)
+    Copy-Item -Recurse skills\token-saver "$HOME\.claude\skills\"   (one skill)
+
+  Windows, in File Explorer: open %USERPROFILE%\.claude in the address bar,
+  make a folder named skills inside it, and drag the skill folders in.
+
+  Or unzip this pack and drag the skill folders straight into the skills folder.
+
+For Cursor, use ~/.cursor/skills instead. For one project only, use that
+project's .claude/skills folder.
+
+What installing does
+--------------------
 - Copies the skill(s) into ~/.claude/skills (Claude Code), ~/.cursor/skills
   (Cursor), both, or a folder you choose.
 - If a skill with the same name is already there, it is first moved to
@@ -41,5 +81,12 @@ What the installer does
 
 Afterwards, start a new Claude Code session and type / followed by the skill
 name, for example /token-saver.
+
+Platform notes
+--------------
+- keyboard-in-use-sign is for macOS only (it needs the Mac Keyboard Sign app).
+  On Windows or Linux it is skipped.
+- code-map needs Python 3 and a local Graphify install; without Graphify it
+  says so and normal search is used instead.
 
 Made by Neech Media. MIT licence (see LICENSE).

@@ -1,9 +1,13 @@
 ---
 name: keyboard-in-use-sign
-description: Show the KEYBOARD IN USE sign (kbsign, with what and why) around any real keyboard, mouse or pointer automation on the person's Mac, and take it down after.
+description: Show the KEYBOARD IN USE sign (kbsign, with what and why) around any real keyboard, mouse or pointer automation on the person's Mac, and take it down after. macOS only: on Windows or Linux, skip this skill.
 ---
 
 # Keyboard in use sign
+
+Platform: macOS only. The `kbsign` tool and the sign app are Mac apps. On
+Windows or Linux, skip this skill and tell the person before any real input
+automation that it is about to start.
 
 Real input automation takes over the person's keyboard and mouse. To them it
 looks broken. Put the sign up first, so they know a robot is typing, what it is

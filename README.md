@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2ea44f?style=for-the-badge" alt="Licence: MIT"></a>
-  <a href="https://github.com/NeechyGits/open-skills/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-009bd3?style=for-the-badge" alt="Release v1.2.0"></a>
+  <a href="https://github.com/NeechyGits/open-skills/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/release-v1.3.0-009bd3?style=for-the-badge" alt="Release v1.3.0"></a>
   <a href="skills"><img src="https://img.shields.io/badge/skills-16-d21f55?style=for-the-badge" alt="16 skills"></a>
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-ready-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Works with Claude Code"></a>
   <a href="https://cursor.com"><img src="https://img.shields.io/badge/Cursor-ready-1f2430?style=for-the-badge&logo=cursor&logoColor=white" alt="Works with Cursor"></a>
@@ -71,13 +71,19 @@ See [`CHANGELOG.md`](CHANGELOG.md) for details.
 
 ## 📦 One-click install
 
-<p align="center">
-  <a href="https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip"><img src="https://img.shields.io/badge/Download-open--skills--all.zip-f15a24?style=for-the-badge" alt="Download open-skills-all.zip" height="40"></a>
-</p>
+Pick the pack for your computer. Each one holds all sixteen skills, the shared
+example config, the licence and an installer for that system.
 
-1. **Download** [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.2.0/open-skills-all.zip). It holds the fourteen skills released in v1.2.0, the shared example config and the installer. `claude-token-budget` and `code-map` were added after v1.2.0 and are only in this repo for now; install them from a copy of the repo with `sh install/install.sh`.
-2. **Unzip** it.
-3. **Run the installer** for your computer:
+| Your computer | Download | Then |
+| --- | --- | --- |
+| 🍎 Mac | [`open-skills-macos.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.3.0/open-skills-macos.zip) | Unzip, then double-click `Install.command`. |
+| 🪟 Windows | [`open-skills-windows.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.3.0/open-skills-windows.zip) | Unzip, then double-click `Install.cmd`. |
+| 🐧 Linux | [`open-skills-linux.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.3.0/open-skills-linux.zip) | Unzip, then run `sh install.sh` in the folder. |
+| Any, no scripts | [`open-skills-no-scripts.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.3.0/open-skills-no-scripts.zip) | Copy the skill folders by hand (see `INSTALL.txt` inside). For email services that block scripts. |
+| Any, all installers | [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.3.0/open-skills-all.zip) | The same sixteen skills with the Mac, Linux and Windows installers together. |
+
+Each skill also comes as its own zip with every installer, for example
+[`token-saver.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.3.0/token-saver.zip).
 
 ### 🍎 Mac
 
@@ -91,11 +97,15 @@ line under Linux below.
 
 ### 🪟 Windows
 
-Right-click `install.ps1` and choose **Run with PowerShell**, or run
+Double-click `Install.cmd`. Or right-click `install.ps1` and choose **Run with
+PowerShell**, or run
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
+
+Add `-Yes` to install everything into your Claude Code skills folder with no
+questions.
 
 ### 🐧 Linux (or Mac, in a terminal)
 
@@ -114,11 +124,14 @@ network, and it is safe to run again: a skill that is already installed is
 first moved to `~/.claude/skills-backups/<name>.bak-<date-time>`, never
 deleted, and your `config.local.yml` is carried over.
 
-Each skill also comes as its own zip (for example `token-saver.zip`), and
-`open-skills-all.zip` holds all fourteen. Every pack includes its own installer.
+`keyboard-in-use-sign` is for macOS only, because it needs the Mac Keyboard
+Sign app. On Windows and Linux it is skipped. `code-map` works on all three
+systems; it needs Python 3 and a local Graphify install, and without Graphify
+it says so and normal search is used instead.
 
-From a copy of this repo, the same installer runs with
-`sh install/install.sh`. To rebuild the zips into `dist-zips/`, run
+From a copy of this repo, the installer runs with `sh install/install.sh`
+(macOS, Linux) or `powershell -ExecutionPolicy Bypass -File install/install.ps1`
+(Windows). To rebuild the zips into `dist-zips/`, run
 `python3 scripts/build-zips.py`.
 
 ## 🔧 Install by hand

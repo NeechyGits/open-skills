@@ -1,3 +1,86 @@
+# Open Skills v1.3.0
+
+Sixteen [Claude Code](https://claude.com/claude-code) skills for lean, careful
+coding sessions, now with separate packs for macOS, Windows and Linux. Each
+skill is a small folder of plain-text instructions. Free to use under the MIT
+licence. Made by Neech Media.
+
+## New in v1.3.0
+
+- **Packs for each system.** `open-skills-macos.zip`, `open-skills-windows.zip`
+  and `open-skills-linux.zip` each hold all sixteen skills and the installer for
+  that system.
+  - macOS: double-click `Install.command`, or run `sh install.sh`.
+  - Windows: double-click `Install.cmd` (new), or run `install.ps1` in
+    PowerShell. Text files in the Windows pack use Windows line endings.
+  - Linux: run `sh install.sh`.
+- **Script-free pack.** `open-skills-no-scripts.zip` holds all sixteen skills
+  with no installer scripts, for email services that block scripts. Its
+  `INSTALL.txt` shows how to copy the skill folders by hand on each system.
+- **All sixteen skills in the downloads.** `claude-token-budget` and `code-map`
+  were only in the repo before; every pack now includes them.
+- **Token-saving updates from 29 December 2026.** Sessions work through several
+  items before a clean restart near about 90k context, and auto-compact is only
+  a backup above that point. Adds hard limits on long command output and file
+  reads, and moves finished to-do items to an archive file
+  (`claude-token-budget`, `token-saver`). `lean-coding` checks the code map
+  first when it does not know where the code is.
+- **Windows and Linux support in skills.** `code-map` now handles Windows paths
+  and no longer describes itself as Mac only; on Windows use `python` or
+  `py -3` if `python3` is not found. `keyboard-in-use-sign` is marked macOS
+  only, because it needs the Mac Keyboard Sign app; on Windows and Linux it is
+  skipped.
+- The Windows installer finds your home folder reliably, accepts `~` in a
+  chosen folder path, and lists skills in alphabetical order.
+- `open-skills-all.zip` and the sixteen single-skill zips are refreshed and
+  include the installers for all three systems.
+
+## The skills
+
+- `token-saver`: session-wide habits for spending fewer tokens without skipping tests or approvals.
+- `lean-coding`: find before you read, small edits, focused tests, short summaries, and a guard against removing features by accident.
+- `lessons`: a tiny local lessons loop; read only the short digest at the start of a run, append 1-3 dated lessons to the inbox at the end.
+- `brief-writer`: turns a plan into a compact, safe brief for an unattended run.
+- `run-reviewer`: a cheap KEEP or REDO review of a finished run.
+- `no-loop-testing`: each test once, at most 2 attempts on a failure, flaky tests logged.
+- `before-after-shots`: matching before/after screenshots of a UI change, with captions.
+- `social-launch-kit`: draft launch posts from a round's evidence and README. Drafts only; it never posts.
+- `keyboard-in-use-sign`: shows an on-screen KEYBOARD IN USE sign, with a short what and why, before real keyboard or mouse automation, and takes it down after. macOS only.
+- `token-lean-overseer`: for the session that directs long runs or background work; targeted reads, compact briefs, one message per milestone, no duplicate polling.
+- `fine-print`: a risk review, starting with an infringement and look-alike scan. Not legal advice.
+- `business-advanced`: plain-English small-business basics, then companies, cash flow, pricing, grants and hiring. Not financial or tax advice.
+- `build-naming`: keeps the current build under a clean name, files older standalone copies with date and version, and records a local registry so agents open the right copy. Never deletes.
+- `pre-publish-gate`: mandatory check before anything is published publicly; scans for secrets, personal data, ethical, legal and reputational risks, and confirms published files match the latest source.
+- `claude-token-budget`: token budget rules for every project and every `claude -p` runner.
+- `code-map`: a local, code-only map of the current repo, to find the few files and line ranges a task needs before reading code.
+
+## Install
+
+Download the pack for your system from this release's assets.
+
+- **Mac:** unzip `open-skills-macos.zip`, then double-click `Install.command`.
+- **Windows:** unzip `open-skills-windows.zip`, then double-click `Install.cmd`,
+  or run `powershell -ExecutionPolicy Bypass -File install.ps1`.
+- **Linux:** unzip `open-skills-linux.zip`, then run `sh install.sh`, or
+  `sh install.sh --yes` to install everything with no questions.
+- **No scripts:** unzip `open-skills-no-scripts.zip` and copy the skill folders
+  into `~/.claude/skills` as `INSTALL.txt` describes.
+
+## Release assets
+
+- `open-skills-macos.zip`, `open-skills-windows.zip`, `open-skills-linux.zip`
+- `open-skills-no-scripts.zip` (no installer scripts)
+- `open-skills-all.zip` (all installers)
+- one zip per skill: `before-after-shots.zip`, `brief-writer.zip`, `build-naming.zip`,
+  `business-advanced.zip`, `claude-token-budget.zip`, `code-map.zip`, `fine-print.zip`,
+  `keyboard-in-use-sign.zip`, `lean-coding.zip`, `lessons.zip`, `no-loop-testing.zip`,
+  `pre-publish-gate.zip`, `run-reviewer.zip`, `social-launch-kit.zip`,
+  `token-lean-overseer.zip`, `token-saver.zip`
+
+Older releases stay available unchanged.
+
+Made by Neech Media. MIT licence.
+
 # Unreleased on main (22 December 2026)
 
 `main` now has sixteen skills. `claude-token-budget` (token budget rules for

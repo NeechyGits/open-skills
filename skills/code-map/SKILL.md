@@ -29,10 +29,11 @@ Goal: read less code to find the right code. Build a small structural map of the
    ```
    python3 ~/.claude/skills/code-map/scripts/codemap.py query --map "<…/code-map.json>" "<the task>"
    ```
+   On Windows, Python is often `python` or `py -3` instead of `python3`, and the script lives at `%USERPROFILE%\.claude\skills\code-map\scripts\codemap.py` (or under the project's `.claude\skills`).
    The output is pointers only: up to 8 files, each with symbols and `L<line>` locations. `[changed since map]` means the line numbers may have moved.
 4. Open only those regions (for example, read 30–60 lines around each `L` location). Widen only when a concrete gap blocks the task. Verify any detail in the source before relying on it.
 5. Tell the user in one short line that a local code map was used, and where it lives.
 
 ## Limits
-- This covers local Claude Code sessions on this Mac only. It cannot change Claude.ai web chats or remote/cloud sessions, which do not see this folder.
+- This covers local Claude Code sessions on this computer only (macOS, Linux or Windows). It cannot change Claude.ai web chats or remote/cloud sessions, which do not see this folder.
 - Code-only extraction finds symbols and their extracted relationships (calls, imports, contains). It does not understand intent, and it misses dynamic dispatch, string-built names and code in languages Graphify does not parse.

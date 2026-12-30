@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.3.0 (30 December 2026)
+
+- Separate packs for macOS, Windows and Linux, each with all sixteen skills and
+  that system's installer; new `Install.cmd` for double-click install on Windows.
+- Script-free pack `open-skills-no-scripts.zip` for email that blocks scripts.
+- `claude-token-budget` and `code-map` now included in the download packs.
+- Includes the 29 December 2026 token-saving updates to `claude-token-budget`,
+  `token-saver` and `lean-coding`.
+- `code-map` handles Windows paths and is no longer described as Mac only.
+- `keyboard-in-use-sign` marked macOS only.
+- Windows installer: reliable home folder, `~` in chosen paths, alphabetical list.
+
 ## Unreleased (29 December 2026)
 
 Token-saving guidance aligned with long-running sessions:
