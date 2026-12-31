@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.0 (31 December 2026)
+
+- Added skill-clash-guard, skill-safety-gate and untrusted-input-limits for Claude Code, Cursor and Codex.
+- The clash guard includes a catalogue of the sixteen existing pack skills and their triggers.
+- Updated all packs to nineteen skills.
+
 ## v1.4.0 (30 December 2026)
 
 - Codex versions of all sixteen skills, in `codex/`. `codex-token-budget`

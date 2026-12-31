@@ -1,3 +1,15 @@
+# Open Skills v1.5.0
+
+Three new local safety skills, bringing Open Skills to nineteen skills:
+
+- **skill-clash-guard** detects conflicts between skills and plugins, including overlaps with existing skills in the pack, and offers fixes that need your approval.
+- **skill-safety-gate** checks skills, plugins, MCP servers, hooks and extensions before enabling them and returns Safe, Caution or Block.
+- **untrusted-input-limits** adds guidance and helpers for safe archives, downloads, parsers, images and processes, and local servers.
+
+For Claude Code, Cursor and Codex, with macOS, Windows, Linux, universal, individual and no-installer-script packs. Installers preserve existing skills in backups.
+
+---
+
 # Open Skills v1.4.0
 
 Sixteen skills for lean, careful coding sessions, for Claude Code and Cursor,

@@ -1,0 +1,228 @@
+{
+  "catalogue": "Open Skills",
+  "skills": [
+    {
+      "name": "before-after-shots",
+      "description": "Capture matching before/after screenshots of a UI change at the same sizes and states, and keep the best 2-3 pairs with captions for review and social posts. Use when a run changes something visible.",
+      "triggers": [
+        "capture screenshots",
+        "before after",
+        "visual comparison",
+        "UI screenshot"
+      ],
+      "rules": [],
+      "boundary": "Captures matching before and after images; preserve existing evidence and the hand-off to social-launch-kit."
+    },
+    {
+      "name": "brief-writer",
+      "description": "Turn a plan into a compact, safe brief for an unattended Claude Code run (one screen, one chunk). Use when asked to write, tighten or hand off a brief.",
+      "triggers": [
+        "write brief",
+        "task brief",
+        "unattended run",
+        "coding handoff"
+      ],
+      "rules": [],
+      "boundary": "Creates compact briefs for unattended runs; keep briefs short and avoid duplicating the brief workflow."
+    },
+    {
+      "name": "build-naming",
+      "description": "Use before building, packaging, exporting or opening an app or game, or when several builds exist: the newest keeps the clean name, older copies get date and version, all tracked in the current-builds registry so the right copy opens.",
+      "triggers": [
+        "build registry",
+        "package app",
+        "app build",
+        "current build",
+        "name builds"
+      ],
+      "rules": [
+        "Never delete files."
+      ],
+      "boundary": "Chooses and names current builds; preserve its registry and never overwrite running builds."
+    },
+    {
+      "name": "business-advanced",
+      "description": "An all-in-one small-business guide the agent walks through in plain English, from ABN and GST through invoices, tax and app-store fees, plus an advanced level on company structure, cash flow, pricing, grants and hiring. Use when someone is starting or running a small business, selling apps or creative work, or asks about the \"business things regular people do not know\". Not financial or tax advice.",
+      "triggers": [
+        "small business",
+        "business tax",
+        "business invoice",
+        "company structure",
+        "app pricing"
+      ],
+      "rules": [],
+      "boundary": "Provides general business guidance and includes a disclaimer that it is not financial or tax advice."
+    },
+    {
+      "name": "claude-token-budget",
+      "description": "Token budget rules for every project and every claude -p runner: context caps, lessons kept local, trimmed output, empty MCP config, early auto-compact, fresh session per round.",
+      "triggers": [
+        "token budget",
+        "context budget",
+        "context limit",
+        "headless runner"
+      ],
+      "rules": [
+        "Never read whole files."
+      ],
+      "boundary": "Controls token use across sessions; coordinate shared context and output limits.",
+      "aliases": [
+        "codex-token-budget"
+      ],
+      "alias_descriptions": {
+        "codex-token-budget": "Token budget rules for every project and every codex exec runner: context caps, lessons kept local, trimmed tool output, automatic compaction as a backup, fresh session per round. Use when setting up or running Codex sessions or runners."
+      }
+    },
+    {
+      "name": "code-map",
+      "description": "Local, code-only Graphify map of the current repo, to find the few files and line ranges a task needs before reading code. Use at the start of code tasks in repos with more than a handful of source files. Local only, no AI or network; falls back to normal search.",
+      "triggers": [
+        "code map",
+        "index repository",
+        "search codebase",
+        "locate code",
+        "code graph"
+      ],
+      "rules": [
+        "Never upload code to any service."
+      ],
+      "boundary": "Maps code locally; reuse the existing map and keep the graph on the computer."
+    },
+    {
+      "name": "fine-print",
+      "description": "Fine Print is a risk review of a project, with a first-pass infringement scan for copyright, licences, look-alikes and AI assets (weighted highest for paid or for-sale work), plus privacy, store policy, contracts and a pre-launch legal gate. Use when reviewing an app, game or repo before sale or launch, drafting privacy/terms/attribution, or checking trademarks and takedowns. Not legal advice; never claims anything is sue-proof.",
+      "triggers": [
+        "licence review",
+        "license review",
+        "legal review",
+        "privacy policy",
+        "copyright scan",
+        "risk review"
+      ],
+      "rules": [],
+      "boundary": "Reviews legal, licensing and privacy risks before sale; safety scanning of an extension complements this review."
+    },
+    {
+      "name": "keyboard-in-use-sign",
+      "description": "Show the KEYBOARD IN USE sign (kbsign, with what and why) around any real keyboard, mouse or pointer automation on the person's Mac, and take it down after. macOS only: on Windows or Linux, skip this skill.",
+      "triggers": [
+        "keyboard automation",
+        "mouse automation",
+        "control keyboard",
+        "desktop automation"
+      ],
+      "rules": [],
+      "boundary": "Shows a visible sign during real keyboard or mouse automation on macOS."
+    },
+    {
+      "name": "lean-coding",
+      "description": "Coding hygiene that cuts wasted tokens without lowering quality: find then ranged-read, trimmed test output, focused tests, feature guard.",
+      "triggers": [
+        "coding hygiene",
+        "efficient coding",
+        "edit code",
+        "feature guard"
+      ],
+      "rules": [
+        "Never read whole files."
+      ],
+      "boundary": "Keeps coding changes focused and preserves existing features unless removal is explicitly requested."
+    },
+    {
+      "name": "lessons",
+      "description": "Local lessons loop. Read lessons/DIGEST.md at run start; append one line to lessons/inbox.md at run end. Never read the archive whole.",
+      "triggers": [
+        "record lessons",
+        "save lessons",
+        "past lessons",
+        "project retrospective",
+        "learn from mistakes"
+      ],
+      "rules": [],
+      "boundary": "Reads a short lessons digest at the start and appends a few local lessons at the end."
+    },
+    {
+      "name": "no-loop-testing",
+      "description": "Run tests without retry loops or output floods. Each test once, max 2 attempts, flakes to FLAKY.md, trimmed output, short summary.",
+      "triggers": [
+        "run tests",
+        "retry tests",
+        "flaky tests",
+        "test loop"
+      ],
+      "rules": [
+        "Never retry tests until they pass."
+      ],
+      "boundary": "Limits test retries to two attempts; do not weaken tests to make them pass."
+    },
+    {
+      "name": "pre-publish-gate",
+      "description": "MANDATORY before ANY public publish - GitHub repos, pushes to public repos, releases and release assets, GitHub Pages, websites, app downloads, social posts, shared zips, or any other public artifact. Run the Pre-Publish Verification Gate (secrets, personal data, ethics/legal/reputation, freshness/parity), log the result, and only publish if every check passes. No public publish proceeds without this gate passing and being logged.",
+      "triggers": [
+        "public publish",
+        "publish release",
+        "public release",
+        "publish repository",
+        "publish website"
+      ],
+      "rules": [],
+      "boundary": "Must pass before public publishing; a Safe result for an extension does not replace this gate."
+    },
+    {
+      "name": "run-reviewer",
+      "description": "Cheap review of a finished run from its READY file and git diff --stat; gives KEEP or REDO. Use to review or grade a completed round.",
+      "triggers": [
+        "review run",
+        "grade run",
+        "completed round",
+        "review finished"
+      ],
+      "rules": [],
+      "boundary": "Reviews finished runs mainly from existing evidence without repeating the work."
+    },
+    {
+      "name": "social-launch-kit",
+      "description": "Write draft launch posts from a round's evidence and README - brand account, creator's personal account and a partner promo note. Drafts only; never posts. Use when asked for launch posts, captions, a video script or a promo note.",
+      "triggers": [
+        "launch post",
+        "social post",
+        "social caption",
+        "video script",
+        "promo note",
+        "marketing copy"
+      ],
+      "rules": [],
+      "boundary": "Writes drafts only; publishing still requires the user's approval."
+    },
+    {
+      "name": "token-lean-overseer",
+      "description": "For the session that directs runs: short briefs, fresh session per round, handoff files, no polling, no big reads. Delivers full results.",
+      "triggers": [
+        "direct runs",
+        "orchestrate agents",
+        "manage agents",
+        "oversee sessions",
+        "supervise coding"
+      ],
+      "rules": [
+        "Never read whole files."
+      ],
+      "boundary": "Coordinates coding sessions with short briefs and hand-offs; avoid a second overlapping orchestrator."
+    },
+    {
+      "name": "token-saver",
+      "description": "Hard caps on context growth for any Claude Code run: bounded reads, trimmed build/test output, no re-reads, fresh sessions. Never lowers quality or approvals.",
+      "triggers": [
+        "save tokens",
+        "reduce tokens",
+        "token saving",
+        "trim output",
+        "reduce context"
+      ],
+      "rules": [
+        "Never read whole files."
+      ],
+      "boundary": "Limits context and output while preserving quality and approval requirements."
+    }
+  ]
+}

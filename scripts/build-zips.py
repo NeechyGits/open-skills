@@ -22,7 +22,7 @@ OUT = ROOT / "dist-zips"
 SKIP = {"config.local.yml", ".DS_Store"}  # personal config never ships
 EXECUTABLE = {"Install.command", "install.sh"}
 TEXT = {".txt", ".md", ".yml", ".ps1", ".cmd", ".sh", ".command", ".py"}
-STAMP = (2026, 12, 30, 0, 0, 0)  # fixed, so a rebuild gives identical zips
+STAMP = (2026, 12, 31, 0, 0, 0)  # fixed, so a rebuild gives identical zips
 
 INSTALLERS = {
     "macos": ["install/Install.command", "install/install.sh"],
@@ -77,6 +77,13 @@ Platform notes
   says so and normal search is used instead.
 
 Made by Neech Media. MIT licence (see LICENSE).
+
+Before copying a skill by hand, check that the destination does not already
+contain a folder with the same name. Keep your existing folder unless you
+have chosen to replace it.
+
+The safety helpers need Python 3.9 or later. Without Python, follow the
+manual checks in each skill.
 """
 
 MAC = """Mac
@@ -293,6 +300,13 @@ Platform notes
   says so and normal search is used instead.
 
 Made by Neech Media. MIT licence (see LICENSE).
+
+Before copying a skill by hand, check that the destination does not already
+contain a folder with the same name. Keep your existing folder unless you
+have chosen to replace it.
+
+The safety helpers need Python 3.9 or later. Without Python, follow the
+manual checks in each skill.
 """
 
 CODEX_MAC = """Mac

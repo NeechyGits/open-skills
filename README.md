@@ -2,14 +2,14 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner.svg" alt="open-skills: sixteen lean, careful skills for AI coding agents. Made by Neech Media." width="100%">
+    <img src="assets/banner.svg" alt="open-skills: nineteen lean, careful skills for AI coding agents. Made by Neech Media." width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2ea44f?style=for-the-badge" alt="Licence: MIT"></a>
-  <a href="https://github.com/NeechyGits/open-skills/releases/tag/v1.4.0"><img src="https://img.shields.io/badge/release-v1.4.0-009bd3?style=for-the-badge" alt="Release v1.4.0"></a>
-  <a href="skills"><img src="https://img.shields.io/badge/skills-16-d21f55?style=for-the-badge" alt="16 skills"></a>
+  <a href="https://github.com/NeechyGits/open-skills/releases/tag/v1.5.0"><img src="https://img.shields.io/badge/release-v1.5.0-009bd3?style=for-the-badge" alt="Release v1.5.0"></a>
+  <a href="skills"><img src="https://img.shields.io/badge/skills-19-d21f55?style=for-the-badge" alt="19 skills"></a>
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-ready-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Works with Claude Code"></a>
   <a href="https://cursor.com"><img src="https://img.shields.io/badge/Cursor-ready-1f2430?style=for-the-badge&logo=cursor&logoColor=white" alt="Works with Cursor"></a>
   <a href="#-codex-and-chatgpt"><img src="https://img.shields.io/badge/Codex-ready-10a37f?style=for-the-badge" alt="Codex versions included"></a>
@@ -51,8 +51,21 @@
 | 🛡️ | [`pre-publish-gate`](skills/pre-publish-gate/SKILL.md) | Mandatory check before anything is published publicly (repos, releases, downloads, sites, posts): scans for secrets and credentials, personal or private data, ethical, legal and reputational risks, and confirms the published files match the latest source. Logs every run, and nothing is published unless every check passes. |
 | ⏱️ | [`claude-token-budget`](skills/claude-token-budget/SKILL.md) | Token budget rules for every project and every `claude -p` runner: context caps, lessons kept local, trimmed output, an empty MCP config, early auto-compact and a fresh session per round. Never lowers quality, tests or approvals. |
 | 🗺️ | [`code-map`](skills/code-map/SKILL.md) | Builds a local, code-only map of the current repo so a session can find the few files and line ranges a task needs before reading code. Local only, no AI or network; falls back to normal search. |
+| 🧩 | [`skill-clash-guard`](skills/skill-clash-guard/SKILL.md) | Warns when skills, plugins, tools or settings clash, including overlaps with the other skills in this pack, and offers a fix. Changes only after you approve. |
+| 🔒 | [`skill-safety-gate`](skills/skill-safety-gate/SKILL.md) | Checks a skill, plugin, MCP server, hook or extension before you turn it on. Gives a Safe, Caution or Block verdict with reasons. |
+| 🧱 | [`untrusted-input-limits`](skills/untrusted-input-limits/SKILL.md) | Sets limits for archives, downloads, parsers, images and processes, and protects local servers and webhooks against overload. |
 
 The skills are designed to work together but each stands alone.
+
+## 🛡️ New in v1.5
+
+Three free safety skills with local helpers that use Python 3.9 or later and no extra Python packages:
+
+- **skill-clash-guard** checks for conflicts and knows the triggers of the sixteen skills from earlier versions. It warns you and offers a fix, but never edits anything without your approval.
+- **skill-safety-gate** scans extensions before they are enabled. Caution needs your explicit approval; Block stays blocked unless you explicitly override it.
+- **untrusted-input-limits** helps you protect imports and services against decompression bombs, oversized downloads, complex documents, runaway processes and server overload.
+
+The packs without installers retain these skills' Python helpers. The instructions also describe manual checks. Automated scans can miss problems or flag harmless behaviour, so review the reported reasons.
 
 ## ✨ New in v1.2
 
@@ -74,19 +87,19 @@ See [`CHANGELOG.md`](CHANGELOG.md) for details.
 
 ## 📦 One-click install
 
-Pick the pack for your computer. Each one holds all sixteen skills, the shared
+Pick the pack for your computer. Each one holds all nineteen skills, the shared
 example config, the licence and an installer for that system.
 
 | Your computer | Download | Then |
 | --- | --- | --- |
-| 🍎 Mac | [`open-skills-macos.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/open-skills-macos.zip) | Unzip, then double-click `Install.command`. |
-| 🪟 Windows | [`open-skills-windows.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/open-skills-windows.zip) | Unzip, then double-click `Install.cmd`. |
-| 🐧 Linux | [`open-skills-linux.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/open-skills-linux.zip) | Unzip, then run `sh install.sh` in the folder. |
-| Any, no scripts | [`open-skills-no-scripts.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/open-skills-no-scripts.zip) | Copy the skill folders by hand (see `INSTALL.txt` inside). For email services that block scripts. |
-| Any, all installers | [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/open-skills-all.zip) | The same sixteen skills with the Mac, Linux and Windows installers together. |
+| 🍎 Mac | [`open-skills-macos.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/open-skills-macos.zip) | Unzip, then double-click `Install.command`. |
+| 🪟 Windows | [`open-skills-windows.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/open-skills-windows.zip) | Unzip, then double-click `Install.cmd`. |
+| 🐧 Linux | [`open-skills-linux.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/open-skills-linux.zip) | Unzip, then run `sh install.sh` in the folder. |
+| Any, no scripts | [`open-skills-no-scripts.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/open-skills-no-scripts.zip) | Copy the skill folders by hand (see `INSTALL.txt` inside). For email services that block scripts. |
+| Any, all installers | [`open-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/open-skills-all.zip) | The same nineteen skills with the Mac, Linux and Windows installers together. |
 
 Each skill also comes as its own zip with every installer, for example
-[`token-saver.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/token-saver.zip).
+[`token-saver.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/token-saver.zip).
 
 ### 🍎 Mac
 
@@ -139,7 +152,7 @@ From a copy of this repo, the installer runs with `sh install/install.sh`
 
 ## 🤖 Codex and ChatGPT
 
-The same sixteen skills, adapted for OpenAI Codex, are in the [`codex/`](codex)
+The same nineteen skills, adapted for OpenAI Codex, are in the [`codex/`](codex)
 folder. They keep the same purpose and rules. Claude-specific parts are replaced
 with Codex equivalents: `codex-token-budget` replaces `claude-token-budget`,
 `codex exec` replaces `claude -p`, `AGENTS.md` replaces `CLAUDE.md`, and the
@@ -155,11 +168,11 @@ plugin, so these folders are not for ChatGPT web. In Codex, mention a skill with
 
 | Your computer | Download | Then |
 | --- | --- | --- |
-| 🍎 Mac | [`codex-skills-macos.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/codex-skills-macos.zip) | Unzip, then double-click `Install.command`. |
-| 🪟 Windows | [`codex-skills-windows.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/codex-skills-windows.zip) | Unzip, then double-click `Install.cmd`. |
-| 🐧 Linux | [`codex-skills-linux.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/codex-skills-linux.zip) | Unzip, then run `sh install.sh` in the folder. |
-| Any, no scripts | [`codex-skills-no-scripts.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/codex-skills-no-scripts.zip) | Copy the skill folders by hand (see `INSTALL.txt` inside). |
-| Any, all installers | [`codex-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.4.0/codex-skills-all.zip) | The same sixteen Codex skills with every installer. |
+| 🍎 Mac | [`codex-skills-macos.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/codex-skills-macos.zip) | Unzip, then double-click `Install.command`. |
+| 🪟 Windows | [`codex-skills-windows.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/codex-skills-windows.zip) | Unzip, then double-click `Install.cmd`. |
+| 🐧 Linux | [`codex-skills-linux.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/codex-skills-linux.zip) | Unzip, then run `sh install.sh` in the folder. |
+| Any, no scripts | [`codex-skills-no-scripts.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/codex-skills-no-scripts.zip) | Copy the skill folders by hand (see `INSTALL.txt` inside). |
+| Any, all installers | [`codex-skills-all.zip`](https://github.com/NeechyGits/open-skills/releases/download/v1.5.0/codex-skills-all.zip) | The same nineteen Codex skills with every installer. |
 
 The Codex installers copy the skills into `~/.agents/skills`, the user-level
 folder in OpenAI's docs (`%USERPROFILE%\.agents\skills` on Windows), or into
